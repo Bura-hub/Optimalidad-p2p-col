@@ -47,8 +47,13 @@ REL = "SALIDAS_SERVIDOR/articulo_r1_resuelta_2026-11-21/insumos/trm_banrep_sdmx_
 URL = ("https://totoro.banrep.gov.co/sdmx/rest/data/BANREP.CIE,DF_TRM,1.0/all"
        "?startPeriod=2025-03-25&endPeriod=2025-12-31")
 ACCEPT = "application/vnd.sdmx.data+csv"
-BR_BYTES = 41757
-BR_SHA256 = "612341ad5213d63d2ef8ac42b543b7fa1c5d8eebd2e0b34dd0d6e7ddd8ea8e1b"
+# Huella de la descarga del 2026-12-02 (reconstrucción tras la pérdida del disco, C-396).
+# La copia del 2026-11-22 (41 757 bytes, sha256 612341ad5213d63d2ef8ac42b543b7fa1c5d8eebd2e0b34dd0d6e7ddd8ea8e1b)
+# se perdió. La misma consulta devuelve hoy 26 columnas de metadatos SDMX más (EXR_TYPE, TITLE, UNIT…),
+# con las mismas 282 filas: los 256 días del horizonte son idénticos a m8_trm_diaria.csv
+# (0 días distintos, diferencia máxima 0,0; media 4 019,2519921875), comprobado el 2026-12-02.
+BR_BYTES = 51345
+BR_SHA256 = "8c32adfe71ff96811d74d3a59ef50ebc68bd0bb1c92ee7cacc50e709d3677fde"
 D0, D1 = "2025-04-04", "2025-12-15"
 F_M8 = "articulo_r1_2026-11-21/m8_trm_diaria.csv"
 F_AR1 = "articulo_r1_2026-11-21/cifras.csv"

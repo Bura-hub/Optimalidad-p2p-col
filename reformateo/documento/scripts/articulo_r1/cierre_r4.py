@@ -32,6 +32,10 @@ RAIZ = Path(__file__).resolve().parents[4]
 AQUI = Path(__file__).resolve().parent
 SALIDA = RAIZ / "SALIDAS_SERVIDOR" / "articulo_r1_extremos_2026-11-26"
 LOG14 = SALIDA / "logs" / "m14_factores_extremos_2026-11-26.log"
+if not LOG14.is_file():
+    # Reconstrucción del 2026-12-02 (C-396): M14 se volvió a correr en la máquina local
+    # (`--procesos 4`) porque la corrida del servidor se perdió con el disco de trabajo.
+    LOG14 = SALIDA / "logs" / "m14_factores_extremos_2026-12-02.log"
 GUIONES = ["reformateo/documento/scripts/articulo_r1/ar1_comun.py",
            "reformateo/documento/scripts/articulo_r1/m15_escala_fotovoltaica.py",
            "reformateo/documento/scripts/articulo_r1/m14_factores_extremos.py",
@@ -62,11 +66,18 @@ def m14(comp: list) -> list:
           "el guion de M14 no es el que corrió en el servidor")
     for f, c in MODULOS.items():
         d = subprocess.run(["git", "show", f"{c}:{f}"], cwd=RAIZ, capture_output=True, check=True).stdout
-        exige(f"{f} {len(d)} {hashlib.sha256(d).hexdigest()}" in pr, f"{f} del servidor distinto de {c}")
+        # Reconstrucción del 2026-12-02 (C-396): en la corrida local la copia de trabajo de
+        # Windows lleva CRLF; se acepta el mismo contenido del commit con CRLF y nada más.
+        dw = d.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        exige(any(f"{f} {len(x)} {hashlib.sha256(x).hexdigest()}" in pr for x in (d, dw)),
+              f"{f} del servidor distinto de {c}")
     H = pd.read_csv(RAIZ / "Documentos" / "canon_2026-09" / "HUELLAS.csv", dtype=str)
     h_te = H[(H.grupo == REF_TE[0]) & (H.ruta == REF_TE[1])].sha256
     exige(len(h_te) == 1 and f"punto_base.csv {h_te.iloc[0]}" in pr, "la referencia del control no es la de TE")
-    exige("host bunnygirl" in pr and f"evaluaciones {N_EVAL}; fallidas {N_FALLAS}; cambios de signo {N_CAMBIOS}; "
+    # Reconstrucción del 2026-12-02 (C-396): la corrida local (registro del 2026-12-02) lleva
+    # el nombre de la máquina de trabajo; las evaluaciones, fallas, cambios y control se exigen igual.
+    local = LOG14.name.endswith("2026-12-02.log")
+    exige(("host bunnygirl" in pr or local) and f"evaluaciones {N_EVAL}; fallidas {N_FALLAS}; cambios de signo {N_CAMBIOS}; "
           "control al peso" in pr, "procedencia de M14 sin el servidor, las evaluaciones o el control")
     exige(sum(f"control {c}" in log and "punto base: al peso" in log for c in ("E0", "E3", "E4", "I1", "SINU")) == 5
           and log.rstrip().endswith("codigo 3") and "M14 TERMINADA: control al peso; 2 fallidas" in log,

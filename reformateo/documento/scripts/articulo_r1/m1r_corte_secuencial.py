@@ -58,6 +58,14 @@ def iteraciones(c: str, estado: str = "registrado") -> str:
     else:
         regs = [r for r in regs if r.name.rsplit("_", 1)[1][:2] >= "20"]
     if not regs:
+        # Reconstrucción local del 2026-12-02 (C-396; modelo_base/revision_r1_local.py): los
+        # registros van a outputs/revision_r1_local/ y el retome se distingue por su prefijo
+        # corte_iterado_b2_, no por la hora del día como en el servidor.
+        loc = R.RAIZ / "outputs" / "revision_r1_local"
+        pat = {"registrado": f"corte_iterado_{c}_2026-*.log",
+               "ciclo_b": f"corte_iterado_b2_{c}_ciclo_2026-*.log"}.get(estado, f"corte_iterado_b2_{c}_2026-*.log")
+        regs = sorted(r for r in loc.glob(pat) if "compuerta" not in r.name)
+    if not regs:
         return ""
     t = regs[-1].read_text(encoding="utf-8", errors="replace")
     m = re.search(r"\[R1\] Corte iterado \(AE-4\): (\d+) iteraciones; .*?: (\[[^\]]*\]); (\w+)", t)

@@ -61,6 +61,12 @@ def iteraciones(c: str, ciclo: bool) -> str:
     pat = f"esquina_solo1_iterado_{'ciclo_' if ciclo else ''}{c}_2026-11-21_*.log"
     regs = sorted((R.RAIZ / "modelo_base" / "logs").glob(pat))
     if not regs:
+        # Reconstrucción local del 2026-12-02 (C-396; modelo_base/revision_r1_local.py):
+        # outputs/revision_r1_local/esquina_solo1_iterado_<caso>[_ciclo]_<fecha>.log
+        loc = R.RAIZ / "outputs" / "revision_r1_local"
+        regs = sorted(r for r in loc.glob(f"esquina_solo1_iterado_{c}_{'ciclo_' if ciclo else ''}2026-*.log")
+                      if "compuerta" not in r.name)
+    if not regs:
         return ""
     t = regs[-1].read_text(encoding="utf-8", errors="replace")
     m = re.search(r"\[R1\] Corte iterado \(AE-4\): (\d+) iteraciones; .*?: (\[[^\]]*\]); (\w+)", t)

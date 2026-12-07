@@ -13487,3 +13487,55 @@ Tipo: artículo | lanzador | documentación (Actividades 2.2, 3.3, 4.1 y 4.2)
   - en la introducción, que el C4 de comparación usa dos comercializadores.
 - **Estado final:** final10n. El artículo tiene 10 páginas y la respuesta 23. La etiqueta `articulo-latam-v2` queda en f5b8d8d.
 - **Lo que hay que escalar a la tesis:** `revision_r1/pendientes_autor.md`, sección «Para escalar a la tesis».
+
+## C-399 · Revisión del artículo IEEE LatAm con la skill actualizada: de la v8 a la v11 (2026-12-07)
+
+Tipo: artículo | documentación (Actividades 4.1 y 4.2)
+
+**Qué se pidió.** Revisar de nuevo el artículo y la respuesta del envío 11297 con la skill de rondas y el paquete de estilo del 4 y 5-dic, para que respondan muy bien a los revisores y, en lo posible, a los asesores, con todos los entregables completos y comprobados. A mitad del trabajo el autor pidió además «revisa muy a detalle el historial de correcciones y si todo realmente tiene sentido y fundamento». Todo el registro está en `Documentos/articulo_latam/v2_es/revision_r1/rondas_2026-12-07/` (`decisiones.md`, `informes/`, `tratamientos/`).
+
+**Base y decisiones del autor.** Se partió de la v8 del 3-dic. El artículo podía cambiar libremente en 10 páginas, y para los asesores se usaron la reunión del 23-nov y su transcripción. En el camino, el autor decidió:
+- regenerar la Fig. 3 sin el «;» del eje;
+- dejar los «;» de la biografía de Obando, que son forma IEEE;
+- instalar pypdf en el `.venv` (fuera de `requirements-lock.txt`);
+- los paquetes mínimos de recortes;
+- la glosa corta de (7);
+- la frase de C-4 sin la cota de ±5 %, que no tiene evidencia;
+- escalar a la tesis solo como lista, por ahora.
+
+**Rondas.**
+
+| Ronda | Sobre | Bloqueantes | Correcciones |
+|---|---|---|---|
+| e-r1 (8 roles) | v8 | 2 | 36 |
+| e-r2 (8 roles y auditoría del recorte) | v9 | 0 | 14 |
+| confirmación c2 (7 roles) | v10 | 0 | 4 |
+| confirmación c3 (4 roles) | v11 | 0 | 1, aplicada |
+
+El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) quedó en cero.
+
+**Contraste con el historial** (h1, h2 y h3), antes de aplicar.
+- Una resolución deshacía la frase que pidieron los asesores (f250 a f256) y se cambió.
+- Una redacción del controlador unía oraciones con «, y» y se corrigió.
+- Un bloqueante de h2 se descartó con prueba escrita: el rango «−13 a +0,1 %» sale de `peso_regla_despacho_2026-09-27/brechas.csv`, con huella en el canon (§14.5), y no de la §14.38 perdida. Solo cambió la traza del comentario.
+- Erratas del registro de diciembre al final de `rondas_respuesta_2026-12/cambios_diciembre.md`.
+
+**Qué cambió.**
+- Los once defectos de A-015 que quedaban en la v8: «Los 0,30 MCOP», «lleva a la bolsa», la (6) citada, «La Fig. N» más un verbo y el pie de la Fig. 1.
+- La banda nula, que solo vale antes del corte.
+- La elección entre estados, que solo considera estados sin compradores en el piso.
+- La causa de la subida al techo, marcada como argumento y no como medición.
+- Lo que detiene el código, en el apéndice A.1, alineado con `_regla_entre_estados`.
+- σ_k, con su origen.
+- La glosa de U y β.
+- C-4, C-5, C-6, C-8 y J-3 en la respuesta.
+- Las Figs. 2 y 3, regeneradas con los `.csv` iguales byte a byte. El generador quedó guardado en `v11/articulo/guiones/`.
+- Recortes aprobados por el autor: 2, 3, 4, 5, 7, 8, 9, 11, 12, 13 y 14. La auditoría del recorte dio los 21 textos en pie y ninguna cifra cambiada. En la confirmación aparecieron dos remisiones de la respuesta rotas por los recortes 4 y 5, y se arreglaron (aporte A-020).
+
+**Evaluación con un agente aislado** (PDF sin fechas internas, clave fuera de la carpeta): la v11 gana a la v8, 22/30 frente a 20/30.
+
+**Estado final.**
+- v11 y v11_es. Artículo de 10 páginas, respuesta de 23 (24 en español) y carta de 2.
+- `subir/` rehecho, con la sección «Actualización del 2026-12-07 (v11)» de `INFORME_SUBIR.md`. `sha256sum -c` da 9 OK.
+- Lo que falta del autor está en `revision_r1/pendientes_autor.md`.
+- Lo que se escala a la tesis está en `rondas_2026-12-07/escalado_tesis.md`.

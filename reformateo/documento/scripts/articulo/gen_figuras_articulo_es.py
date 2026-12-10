@@ -899,7 +899,7 @@ def _atrib_ax(ax, titulo: str, k_pri: str, k_des: str, k_sh: str, d: str, GE, fi
     ax.set_yticks(range(len(casos)))
     ax.set_yticklabels(list(reversed(casos)))
     # con `separa`, la fila de arriba y la de abajo ganan aire para las marcas desplazadas
-    ax.set_ylim((-0.75, len(casos) - 0.35) if separa else (-0.6, len(casos) - 0.4))
+    ax.set_ylim((-0.6, len(casos) - 0.4))
     ax.set_xlim(-80, 105)
     ax.set_title(titulo, fontsize=FS, loc="left", pad=2)
     ax.tick_params(axis="y", length=0, labelsize=FS)
@@ -1002,8 +1002,8 @@ def _cifras_r2() -> pd.Series:
 
 
 RAYA_MS, RAYA_MEW, RAYA_COLOR = 9.8, 1.0, "#A6A6A6"   # f10e: la raya C1 − C4 de la Fig. 2(c); f10l: encima de las marcas; f10m: 9,8 pt, sin tocar las filas vecinas
-SEPARA_FILA = 0.35   # f10f: desplazamiento vertical, en filas, de «primero» (arriba) y «después» (abajo) en la Fig. 2(c) y (d)
-MS_TRI_SEPARA, MS_ROMBO_SEPARA = 4.0, 2.9   # f10f: triángulos y rombo algo menores, para que quepan separados en la fila
+SEPARA_FILA = 0.2   # f10f: desplazamiento vertical, en filas, de «primero» (arriba) y «después» (abajo) en la Fig. 2(c) y (d)
+MS_TRI_SEPARA, MS_ROMBO_SEPARA = 3.3, 2.4   # f10f: triángulos y rombo algo menores, para que quepan separados en la fila
 
 
 def fig2_r1() -> None:
@@ -1140,12 +1140,13 @@ def fig2_r1() -> None:
     plt.setp(axc1.get_xticklabels(), visible=False)
     axc2.set_xticks([-50, 0, 50, 100])
     ley = [
+        Line2D([], [], color=GE.APOYO, lw=3.5, solid_capstyle="butt", label="entre órdenes"),
         Line2D([], [], ls="none", marker=">", ms=MS_TRI_SEPARA, color=GE.TINTA, label="primero"),
         Line2D([], [], ls="none", marker="<", ms=MS_TRI_SEPARA, mfc="white", mec=GE.TINTA, label="después"),
         Line2D([], [], ls="none", marker="D", ms=MS_ROMBO_SEPARA, color=GE.MECANISMOS["P2P"], label="Shapley"),
         Line2D([], [], ls="none", marker="|", ms=RAYA_MS, mew=RAYA_MEW, color=RAYA_COLOR, label="C1 − C4"),
     ]
-    fig.legend(handles=ley, loc="lower right", ncol=4, frameon=False, fontsize=FS, handletextpad=0.2,
+    fig.legend(handles=ley, loc="lower right", ncol=5, frameon=False, fontsize=FS, handletextpad=0.2,
                columnspacing=0.7, borderaxespad=0.05, bbox_to_anchor=(0.995, 0.0))
     for ax in (axa, axb):
         lo, hi = ax.get_ylim()
@@ -2000,7 +2001,7 @@ def fig3_gsa_rejilla(alto_fig: float = 2.17, d: str = "fig3_gsa_rejilla") -> Non
         ax.set_title(ROT_MARGEN_2[b], fontsize=FS, pad=3, linespacing=1.0)
         ejes.append(ax)
     fig.text((izq + (ANCHO_COL - izq - der) / 2) / ANCHO_COL, 0.29 / alto_fig,
-             "$\Gamma(\mathbf{x})/\Gamma(\mathbf{x}_0)$ en la caja: 0, cambio de signo; 1, punto base",
+             "$\Gamma(\mathbf{x})/\Gamma(\mathbf{x}_0)$ en la caja (0, cambio de signo, y 1, punto base)",
              ha="center", va="center", fontsize=FS, color=E.COLOR_TEXTO)
     _leyenda_margen(fig, 0.0)
     T.menos_tipografico(fig)

@@ -407,6 +407,11 @@ Ninguno simula: leen artefactos con huella y fallan en voz alta.
 | `m10_un_comercializador.py` | La esquina «ninguno» con un solo comercializador, como exige el art. 10 de la CREG 101 072. |
 | `m2r_factorial_resuelto.py`, `m1r_corte_secuencial.py` | El factorial con el mercado resuelto en cada esquina (con Shapley y la interacción) y el corte hora a hora. |
 | `cierre.py`, `cierre_r2.py` | Corren las mediciones en orden, en primer plano, y juntan las cifras, la huella de cada guion y la procedencia. |
+| `m11_trm_banrep.py`, `m12_miembros_c4.py` | La TRM media contrastada con la serie del Banco de la República y las instituciones que ganan menos con el mercado P2P que con C4 y con C1 (CANON §14.41). |
+| `m13_reconstruccion_udenar.py`, `cierre_r3.py` | La reconstrucción de la generación de Udenar antes de su inversor: solape, factor de escala y correlación (CANON §14.42, comentario C-4). |
+| `m14_factores_extremos.py` | Las cinco entradas del GSA, fuera de su caja, una a la vez (CANON §14.43, comentario C-7). Simula: va al servidor o, en local, con `--procesos 4`. |
+| `m15_escala_fotovoltaica.py`, `cierre_r4.py` | El mercado a lo largo de la escala de la generación, de E0 a E5 y P1, y el cierre que junta M14 y M15 (CANON §14.43, comentario C-7). |
+| `fig_barrido_respuesta.py` | La Fig. R1 de la respuesta a los revisores (barrido de la fracción de cargos). |
 
 **La etiqueta `articulo-latam-v2`** marca el código de la versión revisada:
 el núcleo de la matriz canónica, las tres opciones de arriba, las acciones
@@ -422,6 +427,22 @@ HASTA=05:30 bash modelo_base/run_servidor.sh revision_r1_resuelta
 # 2. Las cifras, desde las corridas y el canon
 python -u reformateo/documento/scripts/articulo_r1/cierre.py
 python -u reformateo/documento/scripts/articulo_r1/cierre_r2.py
+```
+
+Los guiones de los comentarios C-4 y C-7 se añadieron después de la etiqueta y
+están en la rama `main`:
+
+```bash
+git checkout main
+# C-4, la reconstrucción de Udenar
+python -u reformateo/documento/scripts/articulo_r1/cierre_r3.py
+# C-7, las entradas fuera de la caja (simula) y la escala de la generación
+python -u reformateo/documento/scripts/articulo_r1/m14_factores_extremos.py \
+    --salida-dir SALIDAS_SERVIDOR/articulo_r1_extremos_2026-11-26/m14 --procesos 4
+python -u reformateo/documento/scripts/articulo_r1/cierre_r4.py
+# La Fig. R1 de la respuesta y las figuras del artículo
+python -u reformateo/documento/scripts/articulo_r1/fig_barrido_respuesta.py
+python -u reformateo/documento/scripts/articulo/gen_figuras_articulo_es.py
 ```
 
 Las mediciones livianas están registradas en el canon en la sección 14.40, y

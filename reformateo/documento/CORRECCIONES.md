@@ -13590,3 +13590,9 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - en IV-A, la ventaja se mide desde el beneficio de C4: «Sobre los 44,49 MCOP de C4 añade 2,01, un 4,52 % más» (Ob. 82-84).
 
 `subir/` quedó como versión 2026-12-10f (8 OK). Un segundo A/B, con dos evaluadores a ciegas sobre la versión actual frente a la v11, dio 23-22 y 22-21 a favor de la v12.
+
+**Añadido el 10-dic, noche: cambio M.**
+- En IV-A la oración queda: «…46,50 MCOP, más que cualquier otro mecanismo. Son 2,01 más que los 44,49 de C4, un 4,52 % más».
+- La forma literal de Obando daba 11 páginas y, según el autor, perdía naturalidad.
+- `subir/` quedó como versión 2026-12-10g (8 OK).
+- Se verificó que todo va con la v12 actual: artículo, respuesta y carta EN y ES, video y resumen gráfico.

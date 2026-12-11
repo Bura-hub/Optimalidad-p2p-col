@@ -13584,3 +13584,9 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - Se aplicó también la nota de Obando a la definición de la forma cerrada en III-B: primero qué calcula, bajo dos hipótesis, y después por qué no se integra. La cita de AE-1 se actualizó en EN y ES.
 - `subir/` quedó rehecho como versión 2026-12-10d (8 OK).
 - El detalle está en `rondas_2026-12-07/tratamientos/oH_aplicacion.md`, `oI_aplicacion.md` y `oJ_aplicacion.md`.
+
+**Añadido el 10-dic, noche: cambios finales K y L.** Por decisión del autor:
+- en II-B se quitó «Según la letra del art. 20» (Ob. 17-19);
+- en IV-A, la ventaja se mide desde el beneficio de C4: «Sobre los 44,49 MCOP de C4 añade 2,01, un 4,52 % más» (Ob. 82-84).
+
+`subir/` quedó como versión 2026-12-10f (8 OK). Un segundo A/B, con dos evaluadores a ciegas sobre la versión actual frente a la v11, dio 23-22 y 22-21 a favor de la v12.

@@ -13596,3 +13596,10 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - La forma literal de Obando daba 11 páginas y, según el autor, perdía naturalidad.
 - `subir/` quedó como versión 2026-12-10g (8 OK).
 - Se verificó que todo va con la v12 actual: artículo, respuesta y carta EN y ES, video y resumen gráfico.
+
+**Añadido el 11-dic: cambio N.** Un revisor aislado revisó el correo a los asesores y la integración de sus marcas. Su veredicto: artículo ADECUADO y correo NO ADECUADO. Por decisión del autor se aplicaron sus tres correcciones al artículo:
+- el aporte 2 describe cada variante (E3, E4, I1 y SINU), que es la marca de Pantoja;
+- «Lo que deja cada mecanismo depende de tres reglas…», con el porqué del 10 % («imposible con cinco miembros»), que son las marcas de Pantoja;
+- [8] tras «dinámica del replicador» en III-B, que es la marca de Obando.
+
+Siguen las 10 páginas, y las citas dan 37/37 en EN y ES. `subir/` quedó como versión 2026-12-11 (8 OK).

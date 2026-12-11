@@ -13576,3 +13576,5 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 **Pendiente.**
 - **Del autor** (`revision_r1/pendientes_autor.md`): LaTeX Analyzer y RefAssist, el correo a los asesores y la carga antes del 15-dic.
 - **Para la tesis:** `rondas_2026-12-07/escalado_tesis.md`, sección «v12», como decisión afirmativa para otra sesión.
+
+**Añadido el 10-dic, noche: confirmación c-v12.** Revisaron tres roles: concordancia, lector nuevo y diseño, sin ningún bloqueante. Por decisión del autor se aplicaron las 2 correcciones de diseño y 6 de las 10 del lector (C2, C3, C5, C6, C8 y C10; las C5 y C10, verificadas antes contra el canon). C1, C4, C7 y C9 quedaron para la tesis. `subir/` quedó rehecho (8 OK), con lo anterior en `subir/_anterior_2026-12-10b/`. El detalle está en `rondas_2026-12-07/tratamientos/oG_aplicacion.md`.

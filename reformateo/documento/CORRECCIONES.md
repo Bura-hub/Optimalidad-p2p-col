@@ -13578,3 +13578,9 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - **Para la tesis:** `rondas_2026-12-07/escalado_tesis.md`, sección «v12», como decisión afirmativa para otra sesión.
 
 **Añadido el 10-dic, noche: confirmación c-v12.** Revisaron tres roles: concordancia, lector nuevo y diseño, sin ningún bloqueante. Por decisión del autor se aplicaron las 2 correcciones de diseño y 6 de las 10 del lector (C2, C3, C5, C6, C8 y C10; las C5 y C10, verificadas antes contra el canon). C1, C4, C7 y C9 quedaron para la tesis. `subir/` quedó rehecho (8 OK), con lo anterior en `subir/_anterior_2026-12-10b/`. El detalle está en `rondas_2026-12-07/tratamientos/oG_aplicacion.md`.
+
+**Añadido el 10-dic, noche: auditoría marca por marca y versión final.**
+- La auditoría aislada de las 123 marcas encontró 4 no abordadas. Entraron, con decisión del autor y en 10 páginas.
+- Se aplicó también la nota de Obando a la definición de la forma cerrada en III-B: primero qué calcula, bajo dos hipótesis, y después por qué no se integra. La cita de AE-1 se actualizó en EN y ES.
+- `subir/` quedó rehecho como versión 2026-12-10d (8 OK).
+- El detalle está en `rondas_2026-12-07/tratamientos/oH_aplicacion.md`, `oI_aplicacion.md` y `oJ_aplicacion.md`.

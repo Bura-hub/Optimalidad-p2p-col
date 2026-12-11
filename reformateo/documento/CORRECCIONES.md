@@ -13614,3 +13614,16 @@ Siguen las 10 páginas, y las citas dan 37/37 en EN y ES. `subir/` quedó como v
 - la respuesta cuantal formal y parte de la validación, a los apéndices A.1 a A.3 de la respuesta.
 
 Ninguna cifra cambió de valor. Un revisor aislado no encontró bloqueantes, y sus 8 correcciones quedaron aplicadas. Siguen las 10 páginas, y las citas dan 38/38 en EN y ES. `subir/` quedó rehecho el 11-dic (8 OK). El SHA256 del manuscrito resaltado empieza por a4aa346e.
+
+**Añadido el 11-dic: pasada completa p1 (v13).** El autor pidió una pasada completa para que todo quedara respondido y se entendiera, y suspendió el límite de 10 páginas para recortar después con los asesores. Nueve revisores aislados la hicieron: árbitro, marcas de los asesores en los PDF, reunión del 23-nov, lector con el perfil de los asesores, matemático, exactitud, concordancia, estilo y diseño. Ninguno encontró bloqueantes.
+
+Se aplicaron 50 errores confirmados y las decisiones del autor («todo lo recomendado»):
+- *partly because it pays fewer charges* en el resumen;
+- la Fig. R1 pasa al artículo como Fig. 4;
+- la escala que pidió Pantoja, en IV-C;
+- la frase de la CREG 101 072 en las conclusiones;
+- el correo, con el párrafo de la reunión.
+
+Se corrigió también la cita [7], [8] que había dejado el cambio N.
+
+La confirmación encontró 14 correcciones nuevas, todas aplicadas. El verificador final dio 0 bloqueantes y 0 correcciones. El artículo tiene 11 páginas y 22 añadidos marcados para el recorte. Las citas dan 41/41 en EN y ES, y el canon sale INTACTO ×3. `subir/` no se rehizo.

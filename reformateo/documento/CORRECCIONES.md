@@ -13539,3 +13539,40 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - `subir/` rehecho, con la sección «Actualización del 2026-12-07 (v11)» de `INFORME_SUBIR.md`. `sha256sum -c` da 9 OK.
 - Lo que falta del autor está en `revision_r1/pendientes_autor.md`.
 - Lo que se escala a la tesis está en `rondas_2026-12-07/escalado_tesis.md`.
+
+## C-400 · Anotaciones de los asesores Obando y Pantoja sobre la v11 del artículo IEEE LatAm: v12 (2026-12-10)
+
+**Lo que pidió el autor.**
+- Revisar qué subrayó y comentó Obando (`subir/Revision_German_obando.pdf`, 88 marcas) y después Pantoja (`subir/Revision_Andres_pantoja.pdf`, 35 marcas, solo la introducción).
+- Ver si cada marca tiene aplicación y separar lo nuestro de lo suyo.
+- Pasar a la cola de aportes lo nuevo de estilo.
+- Tratarlo todo por fases y rondas, con cada decisión preguntada una por una.
+
+**Qué se hizo.**
+- **Veredicto por marca:** `rondas_2026-12-07/informes/obando_2026-12-10.md` y `pantoja_2026-12-10.md`.
+- **Aportes:** A-022 a A-028 incluidos en el paquete de estilo, con las copias sincronizadas, `skill-rondas-y-estilo` f3b77fe y JOH 78bd6a0. A-029 descartado. A-030 y A-031 pendientes.
+- **v12, por fases:**
+  - A: correcciones sin costo;
+  - B: aclaraciones, con recortes y traslados al apéndice de la respuesta aprobados uno por uno;
+  - C: «punto de equilibrio de la dinámica» en lugar de «reposo», con el recorte 20;
+  - D: el reorden de III-B;
+  - una confirmación después de cada fase y una ronda final con tres roles, que dejó todo en fondo en cero.
+- **Evaluación A/B a ciegas:** la v12 gana 24/30 frente a 23/30.
+- **`subir/` rehecho** con la v12, con la sección «Actualización del 2026-12-10 (v12)» de `INFORME_SUBIR.md` y `sha256sum -c` con 8 OK.
+- **Argumento para los asesores:** `informes/argumento_asesores_tachados.md`.
+
+**Lo que no cupo.** Se queda como en la v11:
+- P. 17-18, que entró solo en forma corta;
+- dos matices de la ronda final, porque cada uno daba 11 páginas.
+
+**Respaldo.** `versiones/v12_antes_B`, `_antes_C`, `_antes_C2`, `_antes_D` y `_antes_F`, en EN y ES. La v11 está en `subir/_anterior_2026-12-10/`.
+
+**Comprobaciones.**
+- Artículo en 10 páginas, respuesta en 24 (26 en español) y carta en 2.
+- 0 Overfull y 37 citas literales en EN y ES.
+- Ninguna cifra de resultado cambia.
+- `compuerta_vetadas` LIMPIA y las tres compuertas del canon INTACTO.
+
+**Pendiente.**
+- **Del autor** (`revision_r1/pendientes_autor.md`): LaTeX Analyzer y RefAssist, el correo a los asesores y la carga antes del 15-dic.
+- **Para la tesis:** `rondas_2026-12-07/escalado_tesis.md`, sección «v12», como decisión afirmativa para otra sesión.

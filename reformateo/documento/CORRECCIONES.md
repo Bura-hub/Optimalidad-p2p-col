@@ -13603,3 +13603,14 @@ El fondo (árbitro, exactitud, matemático, diseño, concordancia y asesores) qu
 - [8] tras «dinámica del replicador» en III-B, que es la marca de Obando.
 
 Siguen las 10 páginas, y las citas dan 37/37 en EN y ES. `subir/` quedó como versión 2026-12-11 (8 OK).
+
+**Añadido el 11-dic: cambio O.** Pantoja dijo que la Sección III se lee con dificultad. Un lector aislado con su perfil encontró 36 obstáculos, 7 de ellos bloqueantes. Comparada con el envío original, la III de la v11 tenía un 55 % más de palabras y más del doble de cifras, casi todo añadido en la revisión. Por decisión del autor se reescribieron III-B y III-C:
+- frase guía al principio de la III;
+- los supuestos abren la III-B;
+- la forma cerrada, definida en un solo bloque;
+- la cercanía al juego y a la dinámica, la validación y la robustez, juntas al final;
+- la III-C pasa a llamarse «Descomposición y atribución», con S0, S1 y S2;
+- el resultado por institución pasa a la IV-A;
+- la respuesta cuantal formal y parte de la validación, a los apéndices A.1 a A.3 de la respuesta.
+
+Ninguna cifra cambió de valor. Un revisor aislado no encontró bloqueantes, y sus 8 correcciones quedaron aplicadas. Siguen las 10 páginas, y las citas dan 38/38 en EN y ES. `subir/` quedó rehecho el 11-dic (8 OK). El SHA256 del manuscrito resaltado empieza por a4aa346e.

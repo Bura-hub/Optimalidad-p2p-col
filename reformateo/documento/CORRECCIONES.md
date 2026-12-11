@@ -13627,3 +13627,12 @@ Se aplicaron 50 errores confirmados y las decisiones del autor («todo lo recome
 Se corrigió también la cita [7], [8] que había dejado el cambio N.
 
 La confirmación encontró 14 correcciones nuevas, todas aplicadas. El verificador final dio 0 bloqueantes y 0 correcciones. El artículo tiene 11 páginas y 22 añadidos marcados para el recorte. Las citas dan 41/41 en EN y ES, y el canon sale INTACTO ×3. `subir/` no se rehizo.
+
+**Añadido el 11-dic: `subir/` con la v13.** Por pedido del autor, `subir/` quedó con la v13 de 11 páginas, con la Fig. 4 en el ZIP. Las comprobaciones salen bien:
+- `sha256sum -c` da 8 OK;
+- el ZIP compila con y sin `.bbl`;
+- los píxeles son iguales al limpio;
+- no quedan rastros internos;
+- las citas dan 41/41.
+
+Se corrigió en la respuesta (revisor B) la oración que atribuía *partly by construction* al resumen gráfico. Lo dice el texto del PDF del video, no la imagen.

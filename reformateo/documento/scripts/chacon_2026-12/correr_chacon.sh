@@ -71,6 +71,33 @@ corre() {
   "$@" >> "$reg" 2>&1
 }
 
+# significado <tramo> <codigo>: lo que quiere decir el codigo que se obtuvo. La
+# anotacion dice solo eso, no la lista de los codigos posibles, que se leia
+# como un resultado (encargo P6, 2026-12-14). En SECO no se corrio nada.
+significado() {
+  local t="$1" c="$2"
+  if [[ "$SECO" == "1" ]]; then echo "SECO, no se corrio nada"; return 0; fi
+  case "$t:$c" in
+    *:124) echo "TIMEOUT: el tope de tiempo corto la orden" ;;
+    *:137) echo "MATADA (SIGKILL): el tope de tiempo o el de memoria" ;;
+    k5_tabla:0) echo "bien: tabla sin simular escrita, CONTROL 1 al bit" ;;
+    k5_tabla:1|k5:1|k5_via_b:1) echo "EN ROJO: un control fallo o Python murio; ninguna cifra vale (ver el registro)" ;;
+    k5:0|k5_via_b:0) echo "bien: ninguna evaluacion fallida y los controles al peso" ;;
+    k5:3|k5_via_b:3) echo "CON EVALUACIONES FALLIDAS: ver k5_fallos.txt" ;;
+    plan_a:0) echo "bien: plan escrito" ;;
+    plan_a:1) echo "FALLO: falta un almacen, demasiadas horas descartadas o Python murio (ver el registro)" ;;
+    plan_a:2) echo "NO SE CORRIO: ya habia un plan" ;;
+    a:0) echo "PLAN COMPLETO" ;;
+    a:4) echo "MEDICION INCOMPLETA: quedan corridas; se retoma con la misma orden" ;;
+    a:1) echo "DETENIDA: el pool murio 3 veces o Python murio; se retoma con la misma orden (ver el registro)" ;;
+    a:2) echo "NO SE CORRIO: falta el plan o no coincide con los horas_<caso>.json" ;;
+    b:0|b_iguales:0) echo "bien" ;;
+    b:3|b_iguales:3) echo "D38: horas con excepcion o retiro del reposo, o vencidas y sin exito por encima del 1 %; es un resultado" ;;
+    b:1|b_iguales:1) echo "FALLO: Python murio (ver el registro)" ;;
+    *) echo "CODIGO NO PREVISTO: ver el registro" ;;
+  esac
+}
+
 plataforma_respira() {
   local guion="${ESTADO_SERVIDOR:-$HOME/bslopez/mercado-p2p/scripts/estado_servidor.sh}"
   if [[ "$SECO" == "1" ]]; then echo "  [SECO] comprobaria la plataforma con env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT $guion"; return 0; fi
@@ -147,12 +174,12 @@ case "$TRAMO" in
     corre "$LOG/chacon_k5_tabla_$SELLO.log" "${PRE[@]}" timeout 1h "${ENT[@]}" \
       $PY -u -W ignore $SONDA/k5_tratamientos.py --salida-dir "$OUTK" --procesos 8 \
       --referencia "$TE_BASE" --almacen-e0 "$MATRIZ/E0/almacen" --solo-tabla
-    c=$?; anota "k5 solo tabla: salio $c"; (( c == 0 )) || exit $c
+    c=$?; anota "k5 solo tabla: salio $c, $(significado k5_tabla $c)"; (( c == 0 )) || exit $c
     plataforma_respira || exit 2
     corre "$LOG/chacon_k5_$SELLO.log" "${PRE[@]}" timeout 2h "${ENT[@]}" \
       $PY -u -W ignore $SONDA/k5_tratamientos.py --salida-dir "$OUTK" --procesos 8 \
       --referencia "$TE_BASE" --almacen-e0 "$MATRIZ/E0/almacen"
-    c=$?; anota "k5 via A: salio $c (0 bien; 3 con evaluaciones fallidas, ver k5_fallos.txt; 1 control en rojo)"
+    c=$?; anota "k5 via A: salio $c, $(significado k5 $c)"
     exit $c
     ;;
 
@@ -164,7 +191,7 @@ case "$TRAMO" in
     corre "$LOG/chacon_k5_via_b_$SELLO.log" "${PRE[@]}" timeout 3h "${ENT[@]}" \
       $PY -u -W ignore $SONDA/k5_tratamientos.py --salida-dir "$D2" --procesos 8 \
       --referencia "$TE_BASE" --almacen-e0 "$MATRIZ/E0/almacen" --via-b
-    c=$?; anota "k5 via B: salio $c"; exit $c
+    c=$?; anota "k5 via B: salio $c, $(significado k5_via_b $c)"; exit $c
     ;;
 
   plan_a)
@@ -174,7 +201,7 @@ case "$TRAMO" in
     corre "$LOG/chacon_horizonte_plan_$SELLO.log" "${PRE[@]}" timeout 2h "${ENT[@]}" \
       $PY -u -W ignore $CONS/medicion_horizonte.py planifica --matriz "$MATRIZ" \
       --salida-dir "$OUTA" --semilla 20261214 --presupuesto-h 260
-    c=$?; anota "plan_a: salio $c"; exit $c
+    c=$?; anota "plan_a: salio $c, $(significado plan_a $c)"; exit $c
     ;;
 
   a)
@@ -188,7 +215,7 @@ case "$TRAMO" in
       $PY -u -W ignore $CONS/medicion_horizonte.py corre --salida-dir "$OUTA" \
       --procesos "$PROCS" --tope-total "$TOPE"
     c=$?
-    anota "a: salio $c (0 plan completo; 4 quedan corridas: se retoma con la misma orden; 1 pool muerto 3 veces; 124/137 timeout)"
+    anota "a: salio $c, $(significado a $c)"
     [[ "$SECO" == "1" ]] || anota "a: $(grep -E 'estados:|MEDICION INCOMPLETA|PLAN COMPLETO' "$LOG/chacon_horizonte_m_a3_$SELLO.log" | tr '\n' ' ')"
     plataforma_respira || true
     exit $c
@@ -228,7 +255,7 @@ case "$TRAMO" in
       c=$?
       if [[ "$SECO" != "1" ]]; then
         cp "$REG" "$DIR/" 2>/dev/null
-        anota "$TRAMO $CASO salio con $c (0 bien; 3 = D38: horas con excepcion o vencidas+sin exito > 1 %, es un resultado; 124/137 = timeout) — $(grep -h '\[D38\]' "$REG" | tail -n 1)"
+        anota "$TRAMO $CASO salio con $c, $(significado "$TRAMO" $c) — $(grep -h '\[D38\]' "$REG" | tail -n 1)"
         anota "$TRAMO $CASO memoria: $(grep -h 'Maximum resident set size' "$REG" | tail -n 1) (del proceso principal; ver tambien el muestreo de los trabajadores)"
         echo "$CASO salio $c" >> "$DEST/RESUMEN_B.txt"
       fi

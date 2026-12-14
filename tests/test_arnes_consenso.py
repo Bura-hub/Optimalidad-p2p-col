@@ -1429,6 +1429,30 @@ def test_rr4_mg_brazo_de_precio_en_el_piso_con_reparto_lento_se_lee_b():
     assert "sin lectura: el brazo de precio no llego" in MG.veredicto([r])
 
 
+def test_t8_resumen_en_vivo_con_arreglos_de_numpy():
+    """T8, 2026-11-05: el resumen en vivo de `corre_mediciones.py` recibe las
+    filas de `trabajo()` con `p` y `q` como arreglos de numpy, no como listas
+    del JSON; `_desplazamiento` hacia float(arreglo) y salia con TypeError
+    tras 11,5 h. Con `_a_lista` el juicio es el mismo con arreglos y listas."""
+    q_inf = [0.2762] * 5
+    r = _registro("M-G", MG.PRECIO, "CHACON", "22", 100.0, "topados", 1.381,
+                  dict(cerrada=_D0),
+                  final=dict(p=[114.0] * 5, q=q_inf, ppond=114.0, parte=0.0))
+    _con_reparto_lento(r, q_inf)
+    tol = MG.tolerancia_quietud("22", MG.PRECIO)
+    con_listas = V.quietud(r, tol)
+    for f in r["filas"]:
+        f["p"], f["q"] = np.asarray(f["p"]), np.asarray(f["q"])
+        f["parte"] = np.float64(f["parte"])
+    assert V.quietud(r, tol) == con_listas
+    assert V._a_lista(np.array([[1.0, 2.0], [3.0, float("nan")]]))[:3] \
+        == [1.0, 2.0, 3.0]
+    assert V._a_lista(np.float64(2.5)) == [2.5]
+    # Falla en voz alta con lo que no es numero.
+    with pytest.raises((TypeError, ValueError)):
+        V._a_lista(["no es numero"])
+
+
 def test_rr4_mg_brazo_de_barrera_con_el_mismo_reparto_lento_no_esta_quieto():
     r = _registro("M-G", MG.BARRERA, "CHACON", "22", 100.0, "topados", 1.381,
                   dict(cerrada=_D0), final=_REPOSO_22)

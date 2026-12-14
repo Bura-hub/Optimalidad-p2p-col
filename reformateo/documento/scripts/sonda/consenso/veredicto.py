@@ -243,13 +243,29 @@ UNIDADES = {"q": "(kWh)", "p": "(COP/kWh)", "ppond": "(COP/kWh)",
             "parte": "(fraccion)"}
 
 
+def _a_lista(v) -> list:
+    """Una magnitud escalar o por comprador como lista plana de float.
+
+    Acepta las listas del JSON y los arreglos de numpy del resumen en vivo de
+    `corre_mediciones.py`, que llama a `resume` con las filas de `trabajo()`
+    sin pasar por el JSON (T8, 2026-11-05: `float(arreglo)` daba TypeError).
+    Sin `except`: lo que no se pueda convertir a float falla en voz alta."""
+    if hasattr(v, "tolist"):          # arreglo o escalar de numpy
+        v = v.tolist()
+    if not isinstance(v, (list, tuple)):
+        return [float(v)]
+    fuera = []
+    for x in v:
+        fuera.extend(_a_lista(x))
+    return fuera
+
+
 def _desplazamiento(fa, fb, magnitud) -> float:
     """max |fb[m] - fa[m]| de una magnitud escalar o por comprador. Un NaN en
     los dos puntos (la parte del vendedor sin excedente) no es movimiento; en
     uno solo, si (infinito). Formas distintas, tambien infinito."""
-    a, b = fa[magnitud], fb[magnitud]
-    a = [float(x) for x in (a if isinstance(a, (list, tuple)) else [a])]
-    b = [float(x) for x in (b if isinstance(b, (list, tuple)) else [b])]
+    a = _a_lista(fa[magnitud])
+    b = _a_lista(fb[magnitud])
     if len(a) != len(b):
         return math.inf
     peor = 0.0

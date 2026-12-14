@@ -451,6 +451,38 @@ las corridas con el mercado resuelto, con su auditoría y su retome, en la
 
 ---
 
+## Estado de la revisión (14-dic-2026)
+
+La versión vigente del artículo es la **v15**, en
+`Documentos/articulo_latam/v2_es/revision_r1/rondas_2026-12-07/versiones/v15/`.
+`Documentos/` está en el `.gitignore`, así que no se versiona aquí. El
+artículo tiene 13 páginas y la respuesta a los revisores 17. Desde la v12 se
+corrigió con las anotaciones de Pantoja y Obando y con rondas de revisores
+aislados (C-400). Cada cambio está en `rondas_2026-12-07/resoluciones_v15.md`,
+y las decisiones del autor, en `rondas_2026-12-07/decisiones.md`.
+
+Antes de dar por buena una versión se corre, desde
+`Documentos/articulo_latam/v2_es/revision_r1/`:
+
+| Comprobación | Orden | Debe dar |
+|---|---|---|
+| Compilación del artículo, limpio y resaltado | `sh compila.sh` en `versiones/v15/articulo/` | 13 páginas, 0 Overfull, 0 referencias sin definir, 0 Type 3, y el mismo texto en los dos PDF |
+| Citas del artículo en la respuesta | `python -I rondas_2026-12-07/guiones/citas_literales.py articulo/articulo_es.tex response_to_reviewers.tex apendice_revisores.tex` (en `versiones/v15/`) | ningún fragmento sin hallar |
+| Cifras, rutas y frases vetadas | `python reformateo/documento/scripts/compuerta_vetadas.py` (en la raíz) | LIMPIA |
+| Estilo frente a los asesores | `python -I Documentos/paquete_estilo_autor/fuentes/medir_estilo.py --bandas <articulo_es.tex>` | los rasgos que obligan, dentro de banda |
+| Canon | los tres verificadores de la sección de cifras | INTACTO |
+
+La copia para Overleaf se regenera con
+`python -I -X utf8 rondas_2026-12-07/guiones/paquete_overleaf.py rondas_2026-12-07/versiones/v15/articulo overleaf/articulo_es_v15_overleaf`.
+
+Queda pendiente del autor el video, la fuente de las fechas de J-3, la
+reunión de recorte con los asesores y la edición final a mano. Se trabaja
+además en reorganizar la Sección IV según cómo presentan resultados los
+asesores (q32).
+
+El método de revisión y el paquete de estilo están en el repositorio privado
+`Bura-hub/skill-rondas-y-estilo`.
+
 ## Pruebas y compuertas
 
 ```bash

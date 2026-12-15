@@ -82,6 +82,8 @@
 #   MATRIZ_CANON=<matriz del 19-09> bash modelo_base/run_servidor.sh cierre_parciales   <- EQ con 16 procesos (~35 min) y despues CA (4) y DX (12) a la vez, hasta las 07:00
 #   MATRIZ_CANON=<matriz del 19-09> bash modelo_base/run_servidor.sh equidad_caja   <- EQ sola: el Gini dentro de la caja del GSA, doce casos, 1 024 puntos cada uno
 #   REANUDAR=1 MATRIZ_CANON=... bash modelo_base/run_servidor.sh equidad_caja       <- sigue donde quedo
+#   MATRIZ_CANON=<matriz del 19-09> bash modelo_base/run_servidor.sh captura_caja   <- CC (2026-12-14): la captura del reposo dentro de la caja del GSA, los mismos 12 288 puntos de EQ (~30 min con 16)
+#   SECO=1 MATRIZ_CANON=... bash modelo_base/run_servidor.sh captura_caja           <- imprime las ordenes, no toca el disco
 #   bash modelo_base/run_servidor.sh dinamica_extrema   <- DX sola: M-A2X, la forma cerrada frente a la dinamica con la bolsa x4 y la tarifa x0,5/0,6 y x2
 #   RETOMA=<k> bash modelo_base/run_servidor.sh dinamica_extrema   <- la noche siguiente, desde la corrida k del plan
 #   bash modelo_base/run_servidor.sh caso_autora        <- CA sola: M-G repetida con el tope que le falto (8 corridas, 4 procesos)
@@ -216,7 +218,7 @@ fi
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."          # raiz del repositorio
 
-ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
+ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|captura_caja|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
 
 # Ronda de arreglo 1 (2026-09-14): crea un directorio, o dice que lo haria.
 # Misma idea que el modo en seco de corre(), mas abajo, pero para mkdir: con
@@ -613,6 +615,16 @@ done
 EQ_DIR="${EQ_DIR%/}"
 DX_DIR="${DX_DIR%/}"
 CA_DIR="${CA_DIR%/}"
+# CC (2026-12-14, encargo P11): donde escribe `captura_caja` (la captura del
+# reposo dentro de la caja del GSA). Aqui por la misma razon: `recoger` la
+# necesita. DENTRO de SALIDAS_SERVIDOR/.
+CC_DIR="${CAPTURA_SALIDAS:-SALIDAS_SERVIDOR/captura_caja}"
+if [[ "$CC_DIR" != SALIDAS_SERVIDOR/?* || "$CC_DIR" == *..* || "$CC_DIR" == *" "* ]]; then
+  echo "CAPTURA_SALIDAS tiene que ser una carpeta dentro de SALIDAS_SERVIDOR/," \
+       "sin '..' ni espacios: '$CC_DIR'" >&2
+  exit 2
+fi
+CC_DIR="${CC_DIR%/}"
 # La referencia de cada punto de la caja de EQ: el GSA con H1 (CANON §13.10).
 GSA_REF="${GSA_REFERENCIA:-SALIDAS_SERVIDOR/gsa_directo_h1_2026-10-04}"
 
@@ -3788,6 +3800,154 @@ print(" ".join(sorted(palancas)))
     echo "  equidad_puntos.csv. Nada es canon hasta registrarlo."
     case "$COD_EQ" in 0|seco|3|4) ;; *) exit "$COD_EQ" ;; esac
     ;;
+  captura_caja)
+    # CC (2026-12-14; encargo P11 de la revision de la tesis), actividades 1.1
+    # y 4.1: la captura del reposo (D55) dentro de la caja del GSA
+    # (gsa_directo/captura_caja.py; su docstring dice que mide y como). Copia
+    # de `equidad_caja`: los mismos puntos (las filas A y B de los
+    # CAPTURA_NBASE, 512, primeros bloques de la muestra del GSA en los doce
+    # casos del Sobol, CV2 fuera), 12 288 evaluaciones, unos 30 (min) con 16
+    # procesos. El evaluador y el motor no cambian.
+    #
+    #   1. la compuerta del punto base (la del GSA, sin cambios) contra
+    #      MATRIZ_CANON, escrita en la carpeta propia; si no esta en verde,
+    #      para;
+    #   2. la caja: el punto base de cada caso AL PESO contra el canon, contra
+    #      el punto_base.csv del paso 1 y su captura contra CANON §4 (con el
+    #      control en rojo no corre nada mas, codigo 1); cada punto contra su
+    #      fila del GSA con H1 (GSA_REFERENCIA; codigo 1 si difiere) y con
+    #      sum(captura·optimo) = excedente. Codigo 3: alguna evaluacion fallo
+    #      con su motivo; 4: el tope de sometimiento (hasta las 07:00 de Bogota
+    #      menos 15 min) dejo puntos, y REANUDAR=1 sigue donde quedo;
+    #   3. la recogida, solo esta carpeta y sus registros.
+    #
+    # NO se cruza con otras corridas de la tesis: el tope de 16 procesos y de
+    # 16 GB es de todo lo de la tesis junto (CLAUDE.md).
+    if [[ -z "${MTE_ROOT:-}" ]]; then
+      echo "  MTE_ROOT no esta definido. Exportalo antes:"
+      echo "    export MTE_ROOT=\$PWD/MedicionesMTE_v3"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MTE_ROOT="<MTE_ROOT>"
+    fi
+    if [[ -z "${MATRIZ_CANON:-}" ]]; then
+      echo "  MATRIZ_CANON no esta definido: el control del punto base necesita la"
+      echo "  matriz por reposo del canon (la del 19 de septiembre). En el servidor:"
+      echo "    MATRIZ_CANON=$MATRIZ_REPOSO"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MATRIZ_CANON="<MATRIZ_CANON>"
+    fi
+    if [[ ! -d "$MATRIZ_CANON" && "${SECO:-0}" != "1" ]]; then
+      echo "  FALTA $MATRIZ_CANON"
+      exit 2
+    fi
+    CAPTURA_NBASE="${CAPTURA_NBASE:-512}"
+    if ! [[ "$CAPTURA_NBASE" =~ ^[0-9]+$ ]] || (( CAPTURA_NBASE < 1 )) \
+        || (( (CAPTURA_NBASE & (CAPTURA_NBASE - 1)) != 0 )); then
+      echo "  CAPTURA_NBASE=$CAPTURA_NBASE: tiene que ser una potencia de dos (los"
+      echo "  bloques de la muestra de Saltelli del GSA)"
+      exit 2
+    fi
+    if [[ -n "${CASOS:-}" ]]; then
+      for _c in $CASOS; do
+        if [[ " $CASOS_GSA " != *" $_c "* ]]; then
+          echo "  CASOS: '$_c' no es ninguno de los doce casos del Sobol ($CASOS_GSA;"
+          echo "  CV2 queda fuera, como en el GSA)"
+          exit 2
+        fi
+      done
+    fi
+    _ref_gsa=(--referencia-gsa "$GSA_REF")
+    if [[ "${SIN_REFERENCIA_GSA:-0}" == "1" ]]; then
+      _ref_gsa=()
+      echo "  AVISO: SIN_REFERENCIA_GSA=1: los puntos NO se comparan con el GSA"
+    elif [[ ! -d "$GSA_REF" && "${SECO:-0}" != "1" ]]; then
+      echo "  FALTA $GSA_REF (el GSA con H1, la referencia de cada punto)."
+      echo "  GSA_REFERENCIA=<carpeta> la apunta a otro sitio; SIN_REFERENCIA_GSA=1"
+      echo "  corre sin ella (solo con el control del punto base)."
+      exit 2
+    fi
+    _reanuda=()
+    if [[ -f "$CC_DIR/captura_puntos.csv" ]]; then
+      if [[ "${REANUDAR:-0}" == "1" ]]; then
+        _reanuda=(--reanudar)
+      elif [[ "${SECO:-0}" != "1" ]]; then
+        echo "  $CC_DIR/captura_puntos.csv ya existe: REANUDAR=1 sigue donde quedo;"
+        echo "  para empezar de cero, otra CAPTURA_SALIDAS."
+        exit 2
+      fi
+    fi
+    solo_de_noche captura_caja
+    hasta_las_7
+    TOPE_CC="${TOPE_CAPTURA_S:-$(( HASTA_LAS_7 - 900 ))}"
+    if (( TOPE_CC < 600 )); then
+      echo "  El tope de sometimiento sale en $TOPE_CC s: no queda noche. TOPE_CAPTURA_S lo fija."
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      TOPE_CC=600
+    fi
+    TIMEOUT_GNU=0
+    if timeout --version >/dev/null 2>&1; then TIMEOUT_GNU=1; fi
+    crea_dir "$CC_DIR/base"
+    # shellcheck disable=SC2206
+    _casos_cc=(${CASOS:-$CASOS_GSA})
+    echo "=== LA CAPTURA DENTRO DE LA CAJA DEL GSA (CC) ==="
+    echo "    MTE_ROOT  = $MTE_ROOT"
+    echo "    canon     = $MATRIZ_CANON"
+    echo "    GSA       = ${_ref_gsa[1]:-SIN referencia} (GSA_REFERENCIA)"
+    echo "    casos     = ${_casos_cc[*]} (CASOS)"
+    echo "    n         = $CAPTURA_NBASE bloques, filas A y B: $(( 2 * CAPTURA_NBASE )) puntos por caso (CAPTURA_NBASE)"
+    echo "    procesos  = $PROCS (como mucho $PROCS_MAX)"
+    echo "    sometim.  = $TOPE_CC s (hasta las 07:00 de Bogota menos 15 min; TOPE_CAPTURA_S)"
+    echo "    salidas   = $CC_DIR"
+    echo "    reanuda   = ${_reanuda[*]:-no}"
+    echo
+    echo "--- 1/3 · la compuerta del punto base (trece casos al peso contra el canon)"
+    if [[ -f "$CC_DIR/base/punto_base.csv" && -n "${_reanuda[*]:-}" ]]; then
+      echo "    se usa $CC_DIR/base/punto_base.csv, que ya esta (reanuda)"
+    else
+      PARA_EN_FALLO=1 corre "captura_caja_punto_base" \
+            gsa_directo/compuerta_punto_base.py --matriz "$MATRIZ_CANON" \
+            --salida "$CC_DIR/base/punto_base.csv" --cache "$CC_DIR/cache" || {
+        cod=$?
+        echo "  La compuerta del punto base NO esta en verde (codigo $cod): se para."
+        exit "$cod"
+      }
+    fi
+    echo
+    echo "--- 2/3 · la caja: la captura media y agregada en cada punto"
+    ENVOLTURA=()
+    if [[ "$TIMEOUT_GNU" == "1" ]]; then
+      ENVOLTURA=(timeout --kill-after=300 "$(( TOPE_CC + 1800 ))")
+    fi
+    PARA_EN_FALLO=0 corre "captura_caja" gsa_directo/captura_caja.py \
+          --matriz "$MATRIZ_CANON" \
+          --referencia-base "$CC_DIR/base/punto_base.csv" \
+          ${_ref_gsa[@]+"${_ref_gsa[@]}"} --casos "${_casos_cc[@]}" \
+          --n-base "$CAPTURA_NBASE" --procesos "$PROCS" \
+          --tope-total "$TOPE_CC" --salida-dir "$CC_DIR" \
+          --cache "$CC_DIR/cache" ${_reanuda[@]+"${_reanuda[@]}"}
+    ENVOLTURA=()
+    COD_CC="${CODIGO_CORRE}"
+    echo
+    echo "--- 3/3 · la recogida"
+    if [[ "${SECO:-0}" == "1" ]]; then
+      echo "  [SECO] bash $0 recoger captura_caja"
+    else
+      bash "$0" recoger captura_caja
+    fi
+    echo
+    case "$COD_CC" in
+      0|seco) echo "=== CAPTURA EN LA CAJA TERMINADA (codigo $COD_CC): controles al peso ===" ;;
+      3) echo "=== CAPTURA EN LA CAJA TERMINADA CON EVALUACIONES FALLIDAS (codigo 3): cada"
+         echo "    una con su motivo en $CC_DIR/resumen.txt ===" ;;
+      4) echo "=== CAPTURA EN LA CAJA INCOMPLETA (codigo 4): la noche siguiente, en tmux:"
+         echo "    REANUDAR=1 MATRIZ_CANON=$MATRIZ_CANON bash $0 captura_caja ===" ;;
+      1) echo "=== CAPTURA EN LA CAJA: CONTROL EN ROJO (codigo 1): NINGUNA cifra vale ===" ;;
+      *) echo "=== CAPTURA EN LA CAJA salio con $COD_CC (124/137: la corto su esperador) ===" ;;
+    esac
+    echo "  Lee $CC_DIR/resumen.txt; las cifras, en captura_resumen.csv y"
+    echo "  captura_puntos.csv. Nada es canon hasta registrarlo."
+    case "$COD_CC" in 0|seco|3|4) ;; *) exit "$COD_CC" ;; esac
+    ;;
 
   dinamica_extrema)
     # DX (2026-10-07), actividades 1.1 y 4.1: la forma cerrada frente a la
@@ -4394,6 +4554,20 @@ print(" ".join(sorted(palancas)))
         shopt -u nullglob
         TAR_EXCLUIR=(--exclude="$TARIFA_DIR/cache")
         ;;
+      captura_caja)
+        # CC (2026-12-14, encargo P11): sus CSV, el resumen, el punto base y
+        # los dos registros; sin la cache del MTE. SOLO esta carpeta y sus
+        # registros.
+        ESPERADOS+=("$CC_DIR/base/punto_base.csv" "$CC_DIR/captura_puntos.csv"
+                    "$CC_DIR/captura_resumen.csv" "$CC_DIR/resumen.txt"
+                    "$(ultimo_registro captura_caja_punto_base)"
+                    "$(ultimo_registro captura_caja)")
+        QUE=("$CC_DIR")
+        shopt -s nullglob
+        QUE+=("$LOGS"/captura_caja_*.log)
+        shopt -u nullglob
+        TAR_EXCLUIR+=(--exclude="$CC_DIR/cache")
+        ;;
       equidad_caja|dinamica_extrema|caso_autora|cierre_parciales)
         # EQ, DX y CA (2026-10-07): sus CSV, JSON, veredictos, lecturas y
         # registros; sin la cache del MTE. SOLO sus carpetas y sus registros.
@@ -4433,7 +4607,7 @@ print(" ".join(sorted(palancas)))
         shopt -u nullglob
         ;;
       *)
-        echo "  recoger: corrida desconocida '$DE'; use matriz, oficial, arranque, convergencia, matriz_reposo, matriz_mecanismo, matriz_esquina, matriz_corte, revision_r1_resuelta, barrido_sigma, validacion_reposo, validacion_ampliada, gsa_directo, tarifa_extrema, equidad_caja, dinamica_extrema, caso_autora o cierre_parciales"
+        echo "  recoger: corrida desconocida '$DE'; use matriz, oficial, arranque, convergencia, matriz_reposo, matriz_mecanismo, matriz_esquina, matriz_corte, revision_r1_resuelta, barrido_sigma, validacion_reposo, validacion_ampliada, gsa_directo, tarifa_extrema, equidad_caja, captura_caja, dinamica_extrema, caso_autora o cierre_parciales"
         exit 2
         ;;
     esac

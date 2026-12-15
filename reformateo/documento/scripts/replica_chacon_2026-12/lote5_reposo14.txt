@@ -1,0 +1,4 @@
+R14_p3_114|14|118=S0 = load('ci.mat'); CI = S0.CI;|128=t_span = [0,0.05];
+R14_p3_311p36|14|118=S0 = load('ci.mat'); CI = S0.CI;|128=t_span = [0,0.05];
+R14_p3_600|14|118=S0 = load('ci.mat'); CI = S0.CI;|128=t_span = [0,0.05];
+R14_p3_1000|14|118=S0 = load('ci.mat'); CI = S0.CI;|128=t_span = [0,0.05];

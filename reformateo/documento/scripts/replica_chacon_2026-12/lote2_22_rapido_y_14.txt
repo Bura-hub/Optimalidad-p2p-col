@@ -1,0 +1,11 @@
+C22_velWi1_WI01_t002|22|128=t_span = [0,0.02];|173=    velWi =1;|160=    WI =  0.1*ReplicadorWiSol2(t, x, Pij, consumidores, generator, consumer, etha, simple, a, b, tau3);
+C22_velWi1_WI01_artol_t002|22|128=t_span = [0,0.02];|173=    velWi =1;|160=    WI =  0.1*ReplicadorWiSol2(t, x, Pij, consumidores, generator, consumer, etha, simple, a, b, tau3);|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);
+C22_velWi1_t02|22|128=t_span = [0,0.2];|173=    velWi =1;
+C22_velWi1_artol_t005|22|128=t_span = [0,0.05];|129=t_eval = linspace(t_span(1), t_span(2), 1000);|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);|173=    velWi =1;
+C22_b3_10_velWi1_t002|22|128=t_span = [0,0.02];|173=    velWi =1;|27=etha0 = [0.1, 0.1, 10, 0.1, 0.1, 0.1];
+C22_b3_10_velWi1_WI01_t002|22|128=t_span = [0,0.02];|173=    velWi =1;|160=    WI =  0.1*ReplicadorWiSol2(t, x, Pij, consumidores, generator, consumer, etha, simple, a, b, tau3);|27=etha0 = [0.1, 0.1, 10, 0.1, 0.1, 0.1];
+C22_b3_10_WI08_t002|22|128=t_span = [0,0.02];|160=    WI =  0.8*ReplicadorWiSol2(t, x, Pij, consumidores, generator, consumer, etha, simple, a, b, tau3);|27=etha0 = [0.1, 0.1, 10, 0.1, 0.1, 0.1];
+C14_velWi1_artol|14|173=    velWi =1;|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);
+C14_velWi1_WI01_artol|14|173=    velWi =1;|160=    WI =  0.1*ReplicadorWiSol2(t, x, Pij, consumidores, generator, consumer, etha, simple, a, b, tau3);|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);
+C14_tau1e4_artol|14|132=tau= 0.0001;|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);
+C14_tau1e4_velWi1_artol|14|132=tau= 0.0001;|173=    velWi =1;|136=options = odeset('RelTol',1e-5, 'AbsTol',1e-9);

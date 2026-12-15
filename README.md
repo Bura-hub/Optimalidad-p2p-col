@@ -429,18 +429,19 @@ python -u reformateo/documento/scripts/articulo_r1/cierre.py
 python -u reformateo/documento/scripts/articulo_r1/cierre_r2.py
 ```
 
-Los guiones de los comentarios C-4 y C-7 se añadieron después de la etiqueta y
-están en la rama `main`:
+Desde el 15-dic-2026 la etiqueta incluye también los guiones de los
+comentarios C-4 y C-7 y el generador de figuras de la versión enviada en
+diciembre:
 
 ```bash
-git checkout main
 # C-4, la reconstrucción de Udenar
 python -u reformateo/documento/scripts/articulo_r1/cierre_r3.py
 # C-7, las entradas fuera de la caja (simula) y la escala de la generación
 python -u reformateo/documento/scripts/articulo_r1/m14_factores_extremos.py \
     --salida-dir SALIDAS_SERVIDOR/articulo_r1_extremos_2026-11-26/m14 --procesos 4
 python -u reformateo/documento/scripts/articulo_r1/cierre_r4.py
-# La Fig. R1 de la respuesta y las figuras del artículo
+# La Fig. R1 de la respuesta y las figuras del artículo (en COP; la revisión
+# las da en USD dividiendo por la tasa única de 4 019,25 COP/USD de III-A)
 python -u reformateo/documento/scripts/articulo_r1/fig_barrido_respuesta.py
 python -u reformateo/documento/scripts/articulo/gen_figuras_articulo_es.py
 ```

@@ -1,0 +1,44 @@
+# === Python ===
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# === Editores y sistema operativo ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# === Datos del proyecto MTE: no se redistribuyen ===
+MedicionesMTE/
+MedicionesMTE_v3/
+
+# === Resultados con datos del proyecto (canon y corridas): no se publican ===
+Documentos/
+SALIDAS_SERVIDOR/
+
+# === Resultados de corrida: se regeneran ===
+*.xlsx
+*.log
+outputs/*
+graficas/*
+modelo_base/logs/
+modelo_base/resultados_*.tar.gz
+modelo_base/paquete_modelo_base_*.tar.gz
+modelo_base/MANIFIESTO.txt
+reformateo/documento/scripts/sonda/salidas/
+
+# === Copias de seguridad y cachés de la bolsa: se regeneran desde XM ===
+# La serie canónica, data/precios_bolsa_xm_api.csv, sí se versiona.
+data/*.bak_*
+data/*.csv.bak_*
+data/precios_bolsa_xm_api_*.csv
+data/precios_bolsa_xm_api*.csv.tmp
+
+# === PDF de tarifas publicados por terceros ===
+# El CSV derivado, que es lo que lee el código, sí se versiona.
+data/ASC_pdfs/

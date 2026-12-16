@@ -1,0 +1,1886 @@
+[
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "resto",
+  "plan_indice": 8
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-19 11:00",
+  "grupo": "resto",
+  "plan_indice": 15
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-11-13 06:00",
+  "grupo": "resto",
+  "plan_indice": 10
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-29 15:00",
+  "grupo": "resto",
+  "plan_indice": 4
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-12-12 07:00",
+  "grupo": "resto",
+  "plan_indice": 2
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-05 13:00",
+  "grupo": "resto",
+  "plan_indice": 13
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-07-11 16:00",
+  "grupo": "resto",
+  "plan_indice": 1
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-01 07:00",
+  "grupo": "resto",
+  "plan_indice": 11
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-12-03 10:00",
+  "grupo": "resto",
+  "plan_indice": 21
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-12 11:00",
+  "grupo": "resto",
+  "plan_indice": 23
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-06-22 08:00",
+  "grupo": "resto",
+  "plan_indice": 24
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-04 10:00",
+  "grupo": "resto",
+  "plan_indice": 26
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-03 12:00",
+  "grupo": "resto",
+  "plan_indice": 30
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-01 12:00",
+  "grupo": "resto",
+  "plan_indice": 32
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-07-17 17:00",
+  "grupo": "resto",
+  "plan_indice": 34
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-16 10:00",
+  "grupo": "resto",
+  "plan_indice": 36
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-08-28 17:00",
+  "grupo": "resto",
+  "plan_indice": 39
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-23 12:00",
+  "grupo": "resto",
+  "plan_indice": 40
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-05-17 07:00",
+  "grupo": "resto",
+  "plan_indice": 29
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-11 08:00",
+  "grupo": "resto",
+  "plan_indice": 43
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-19 16:00",
+  "grupo": "resto",
+  "plan_indice": 45
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-05-18 15:00",
+  "grupo": "resto",
+  "plan_indice": 47
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-05-24 13:00",
+  "grupo": "resto",
+  "plan_indice": 5
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-05 07:00",
+  "grupo": "resto",
+  "plan_indice": 50
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-15 12:00",
+  "grupo": "resto",
+  "plan_indice": 52
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-27 16:00",
+  "grupo": "resto",
+  "plan_indice": 56
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-15 10:00",
+  "grupo": "resto",
+  "plan_indice": 59
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-04-05 14:00",
+  "grupo": "resto",
+  "plan_indice": 27
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-08-12 09:00",
+  "grupo": "resto",
+  "plan_indice": 63
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-07-26 11:00",
+  "grupo": "resto",
+  "plan_indice": 65
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-03 10:00",
+  "grupo": "resto",
+  "plan_indice": 68
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-10-11 15:00",
+  "grupo": "resto",
+  "plan_indice": 69
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-11-09 06:00",
+  "grupo": "resto",
+  "plan_indice": 66
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-09-16 07:00",
+  "grupo": "resto",
+  "plan_indice": 71
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-07 10:00",
+  "grupo": "resto",
+  "plan_indice": 54
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-07 10:00",
+  "grupo": "resto",
+  "plan_indice": 74
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-06 08:00",
+  "grupo": "resto",
+  "plan_indice": 76
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-09-15 16:00",
+  "grupo": "resto",
+  "plan_indice": 79
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-26 11:00",
+  "grupo": "resto",
+  "plan_indice": 81
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-07-29 17:00",
+  "grupo": "resto",
+  "plan_indice": 83
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-25 09:00",
+  "grupo": "resto",
+  "plan_indice": 85
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-06-20 12:00",
+  "grupo": "resto",
+  "plan_indice": 17
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-07-08 10:00",
+  "grupo": "resto",
+  "plan_indice": 88
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-10-23 14:00",
+  "grupo": "resto",
+  "plan_indice": 60
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-20 12:00",
+  "grupo": "resto",
+  "plan_indice": 91
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-17 15:00",
+  "grupo": "resto",
+  "plan_indice": 92
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-09-17 15:00",
+  "grupo": "resto",
+  "plan_indice": 94
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-26 13:00",
+  "grupo": "resto",
+  "plan_indice": 97
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-10-09 11:00",
+  "grupo": "resto",
+  "plan_indice": 98
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-30 13:00",
+  "grupo": "resto",
+  "plan_indice": 55
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-07 10:00",
+  "grupo": "resto",
+  "plan_indice": 46
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-15 13:00",
+  "grupo": "resto",
+  "plan_indice": 101
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-08-24 13:00",
+  "grupo": "resto",
+  "plan_indice": 19
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-08 15:00",
+  "grupo": "resto",
+  "plan_indice": 104
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-04-22 10:00",
+  "grupo": "resto",
+  "plan_indice": 49
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-08-06 09:00",
+  "grupo": "resto",
+  "plan_indice": 107
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-04 12:00",
+  "grupo": "resto",
+  "plan_indice": 33
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-30 14:00",
+  "grupo": "resto",
+  "plan_indice": 109
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-19 16:00",
+  "grupo": "resto",
+  "plan_indice": 18
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-10-10 12:00",
+  "grupo": "resto",
+  "plan_indice": 62
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-25 12:00",
+  "grupo": "resto",
+  "plan_indice": 113
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-10-26 14:00",
+  "grupo": "resto",
+  "plan_indice": 117
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-20 12:00",
+  "grupo": "resto",
+  "plan_indice": 119
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-23 13:00",
+  "grupo": "resto",
+  "plan_indice": 120
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-25 13:00",
+  "grupo": "resto",
+  "plan_indice": 115
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-30 07:00",
+  "grupo": "resto",
+  "plan_indice": 122
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-04-19 09:00",
+  "grupo": "resto",
+  "plan_indice": 6
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-27 13:00",
+  "grupo": "resto",
+  "plan_indice": 73
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-10-29 08:00",
+  "grupo": "resto",
+  "plan_indice": 125
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-09-22 10:00",
+  "grupo": "resto",
+  "plan_indice": 41
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-09-25 09:00",
+  "grupo": "resto",
+  "plan_indice": 87
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-09 13:00",
+  "grupo": "resto",
+  "plan_indice": 129
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-13 09:00",
+  "grupo": "resto",
+  "plan_indice": 90
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-18 11:00",
+  "grupo": "resto",
+  "plan_indice": 132
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-06-28 07:00",
+  "grupo": "resto",
+  "plan_indice": 133
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-10-07 08:00",
+  "grupo": "resto",
+  "plan_indice": 135
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-09-19 13:00",
+  "grupo": "resto",
+  "plan_indice": 99
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-26 13:00",
+  "grupo": "resto",
+  "plan_indice": 139
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-10-13 07:00",
+  "grupo": "resto",
+  "plan_indice": 78
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-18 10:00",
+  "grupo": "resto",
+  "plan_indice": 143
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-25 09:00",
+  "grupo": "resto",
+  "plan_indice": 145
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-04-11 15:00",
+  "grupo": "resto",
+  "plan_indice": 147
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-05-19 09:00",
+  "grupo": "resto",
+  "plan_indice": 148
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-26 13:00",
+  "grupo": "resto",
+  "plan_indice": 149
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-04-12 15:00",
+  "grupo": "resto",
+  "plan_indice": 136
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-05-07 13:00",
+  "grupo": "resto",
+  "plan_indice": 82
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-09-15 14:00",
+  "grupo": "resto",
+  "plan_indice": 156
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-04-30 08:00",
+  "grupo": "resto",
+  "plan_indice": 157
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-08-05 12:00",
+  "grupo": "resto",
+  "plan_indice": 159
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-03 13:00",
+  "grupo": "resto",
+  "plan_indice": 161
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-01 10:00",
+  "grupo": "resto",
+  "plan_indice": 162
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-10-06 15:00",
+  "grupo": "resto",
+  "plan_indice": 124
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-11 10:00",
+  "grupo": "resto",
+  "plan_indice": 164
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-10 07:00",
+  "grupo": "resto",
+  "plan_indice": 165
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-10-07 09:00",
+  "grupo": "resto",
+  "plan_indice": 126
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-08-15 16:00",
+  "grupo": "resto",
+  "plan_indice": 105
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-07-11 14:00",
+  "grupo": "resto",
+  "plan_indice": 168
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-10-21 06:00",
+  "grupo": "resto",
+  "plan_indice": 170
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-08-19 07:00",
+  "grupo": "resto",
+  "plan_indice": 172
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-07-08 07:00",
+  "grupo": "resto",
+  "plan_indice": 175
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-10-26 15:00",
+  "grupo": "resto",
+  "plan_indice": 140
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-12-04 12:00",
+  "grupo": "resto",
+  "plan_indice": 177
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-23 09:00",
+  "grupo": "resto",
+  "plan_indice": 178
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-30 13:00",
+  "grupo": "resto",
+  "plan_indice": 112
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-19 16:00",
+  "grupo": "resto",
+  "plan_indice": 181
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-09-05 12:00",
+  "grupo": "resto",
+  "plan_indice": 102
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-09 08:00",
+  "grupo": "resto",
+  "plan_indice": 183
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-04-12 12:00",
+  "grupo": "resto",
+  "plan_indice": 154
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-16 14:00",
+  "grupo": "resto",
+  "plan_indice": 187
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-11-23 12:00",
+  "grupo": "resto",
+  "plan_indice": 190
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-08-20 17:00",
+  "grupo": "resto",
+  "plan_indice": 192
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-27 10:00",
+  "grupo": "resto",
+  "plan_indice": 111
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-03 13:00",
+  "grupo": "resto",
+  "plan_indice": 195
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-25 13:00",
+  "grupo": "resto",
+  "plan_indice": 153
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-07-06 15:00",
+  "grupo": "resto",
+  "plan_indice": 197
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-09-18 15:00",
+  "grupo": "resto",
+  "plan_indice": 151
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-09 11:00",
+  "grupo": "resto",
+  "plan_indice": 201
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-10-11 06:00",
+  "grupo": "resto",
+  "plan_indice": 203
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-01 13:00",
+  "grupo": "resto",
+  "plan_indice": 205
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-13 14:00",
+  "grupo": "resto",
+  "plan_indice": 127
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-15 15:00",
+  "grupo": "resto",
+  "plan_indice": 207
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-07-25 15:00",
+  "grupo": "resto",
+  "plan_indice": 174
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "resto",
+  "plan_indice": 210
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-04-18 07:00",
+  "grupo": "resto",
+  "plan_indice": 211
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-04-14 16:00",
+  "grupo": "resto",
+  "plan_indice": 137
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-14 14:00",
+  "grupo": "resto",
+  "plan_indice": 213
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-28 11:00",
+  "grupo": "resto",
+  "plan_indice": 216
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-08-22 07:00",
+  "grupo": "resto",
+  "plan_indice": 142
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-07-29 11:00",
+  "grupo": "resto",
+  "plan_indice": 221
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-06-29 10:00",
+  "grupo": "resto",
+  "plan_indice": 222
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-25 08:00",
+  "grupo": "resto",
+  "plan_indice": 223
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-12-14 08:00",
+  "grupo": "resto",
+  "plan_indice": 225
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-05-28 12:00",
+  "grupo": "resto",
+  "plan_indice": 227
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-06 16:00",
+  "grupo": "resto",
+  "plan_indice": 229
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-09-03 13:00",
+  "grupo": "resto",
+  "plan_indice": 231
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-17 09:00",
+  "grupo": "resto",
+  "plan_indice": 235
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-05-28 13:00",
+  "grupo": "resto",
+  "plan_indice": 236
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-07-12 08:00",
+  "grupo": "resto",
+  "plan_indice": 238
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-26 11:00",
+  "grupo": "resto",
+  "plan_indice": 240
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-07-25 08:00",
+  "grupo": "resto",
+  "plan_indice": 218
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-10 16:00",
+  "grupo": "resto",
+  "plan_indice": 243
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-04-20 13:00",
+  "grupo": "resto",
+  "plan_indice": 245
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-09-05 09:00",
+  "grupo": "resto",
+  "plan_indice": 186
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-12-04 12:00",
+  "grupo": "resto",
+  "plan_indice": 194
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-05-26 10:00",
+  "grupo": "resto",
+  "plan_indice": 200
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-09 11:00",
+  "grupo": "resto",
+  "plan_indice": 250
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-05-10 11:00",
+  "grupo": "resto",
+  "plan_indice": 251
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-12-06 09:00",
+  "grupo": "resto",
+  "plan_indice": 253
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-18 13:00",
+  "grupo": "resto",
+  "plan_indice": 255
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-09-22 12:00",
+  "grupo": "resto",
+  "plan_indice": 167
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-10-30 12:00",
+  "grupo": "resto",
+  "plan_indice": 258
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-08-16 07:00",
+  "grupo": "resto",
+  "plan_indice": 185
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-09-16 08:00",
+  "grupo": "resto",
+  "plan_indice": 180
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-23 11:00",
+  "grupo": "resto",
+  "plan_indice": 262
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-04 11:00",
+  "grupo": "resto",
+  "plan_indice": 264
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-06-14 07:00",
+  "grupo": "resto",
+  "plan_indice": 198
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-23 13:00",
+  "grupo": "resto",
+  "plan_indice": 248
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-11-26 07:00",
+  "grupo": "resto",
+  "plan_indice": 268
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-09-18 14:00",
+  "grupo": "resto",
+  "plan_indice": 270
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-08-16 14:00",
+  "grupo": "resto",
+  "plan_indice": 214
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-05-11 11:00",
+  "grupo": "resto",
+  "plan_indice": 191
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-24 12:00",
+  "grupo": "resto",
+  "plan_indice": 275
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-22 15:00",
+  "grupo": "resto",
+  "plan_indice": 277
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-06-09 15:00",
+  "grupo": "resto",
+  "plan_indice": 279
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-09 14:00",
+  "grupo": "resto",
+  "plan_indice": 280
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-10-05 08:00",
+  "grupo": "resto",
+  "plan_indice": 271
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-08-28 12:00",
+  "grupo": "resto",
+  "plan_indice": 283
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-10-29 16:00",
+  "grupo": "resto",
+  "plan_indice": 259
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-22 10:00",
+  "grupo": "resto",
+  "plan_indice": 286
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-10-23 10:00",
+  "grupo": "resto",
+  "plan_indice": 234
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-08-23 07:00",
+  "grupo": "resto",
+  "plan_indice": 288
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-11-19 11:00",
+  "grupo": "resto",
+  "plan_indice": 257
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-28 13:00",
+  "grupo": "resto",
+  "plan_indice": 290
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-03 12:00",
+  "grupo": "resto",
+  "plan_indice": 292
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-09-30 11:00",
+  "grupo": "resto",
+  "plan_indice": 293
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-04-04 15:00",
+  "grupo": "resto",
+  "plan_indice": 206
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-04 11:00",
+  "grupo": "resto",
+  "plan_indice": 296
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-11-27 08:00",
+  "grupo": "resto",
+  "plan_indice": 298
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-08-05 13:00",
+  "grupo": "resto",
+  "plan_indice": 282
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-06-30 14:00",
+  "grupo": "resto",
+  "plan_indice": 301
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-11-20 06:00",
+  "grupo": "resto",
+  "plan_indice": 272
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-25 10:00",
+  "grupo": "resto",
+  "plan_indice": 303
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-07-18 07:00",
+  "grupo": "resto",
+  "plan_indice": 219
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-12 11:00",
+  "grupo": "resto",
+  "plan_indice": 306
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-05-02 12:00",
+  "grupo": "resto",
+  "plan_indice": 232
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "resto",
+  "plan_indice": 309
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-10-26 09:00",
+  "grupo": "resto",
+  "plan_indice": 310
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-07 12:00",
+  "grupo": "resto",
+  "plan_indice": 312
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-19 15:00",
+  "grupo": "resto",
+  "plan_indice": 307
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-16 10:00",
+  "grupo": "resto",
+  "plan_indice": 261
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-04 14:00",
+  "grupo": "resto",
+  "plan_indice": 315
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-08-10 17:00",
+  "grupo": "resto",
+  "plan_indice": 318
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-10-02 16:00",
+  "grupo": "resto",
+  "plan_indice": 319
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-05 10:00",
+  "grupo": "resto",
+  "plan_indice": 242
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-04-16 08:00",
+  "grupo": "resto",
+  "plan_indice": 246
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-09-16 11:00",
+  "grupo": "resto",
+  "plan_indice": 287
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-06 14:00",
+  "grupo": "resto",
+  "plan_indice": 325
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-09-15 12:00",
+  "grupo": "resto",
+  "plan_indice": 247
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-27 16:00",
+  "grupo": "resto",
+  "plan_indice": 328
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-04-16 11:00",
+  "grupo": "resto",
+  "plan_indice": 329
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-16 12:00",
+  "grupo": "resto",
+  "plan_indice": 332
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-25 15:00",
+  "grupo": "resto",
+  "plan_indice": 334
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-05-29 14:00",
+  "grupo": "resto",
+  "plan_indice": 336
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-08-15 07:00",
+  "grupo": "resto",
+  "plan_indice": 337
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-06-02 12:00",
+  "grupo": "resto",
+  "plan_indice": 274
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-25 10:00",
+  "grupo": "resto",
+  "plan_indice": 340
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-10-13 11:00",
+  "grupo": "resto",
+  "plan_indice": 266
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-07-16 17:00",
+  "grupo": "resto",
+  "plan_indice": 344
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-06-23 08:00",
+  "grupo": "resto",
+  "plan_indice": 345
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-04-21 09:00",
+  "grupo": "resto",
+  "plan_indice": 346
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-24 14:00",
+  "grupo": "resto",
+  "plan_indice": 331
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-09 13:00",
+  "grupo": "resto",
+  "plan_indice": 350
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-04-15 15:00",
+  "grupo": "resto",
+  "plan_indice": 351
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-06 11:00",
+  "grupo": "resto",
+  "plan_indice": 354
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-11-11 07:00",
+  "grupo": "resto",
+  "plan_indice": 348
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-11-05 08:00",
+  "grupo": "resto",
+  "plan_indice": 321
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-10-29 09:00",
+  "grupo": "resto",
+  "plan_indice": 358
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-17 15:00",
+  "grupo": "resto",
+  "plan_indice": 360
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-01 14:00",
+  "grupo": "resto",
+  "plan_indice": 361
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-11-22 15:00",
+  "grupo": "resto",
+  "plan_indice": 299
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-07-07 07:00",
+  "grupo": "resto",
+  "plan_indice": 366
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-08-11 16:00",
+  "grupo": "resto",
+  "plan_indice": 295
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-04 16:00",
+  "grupo": "resto",
+  "plan_indice": 368
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-07-07 07:00",
+  "grupo": "resto",
+  "plan_indice": 356
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-09 11:00",
+  "grupo": "resto",
+  "plan_indice": 371
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-05 12:00",
+  "grupo": "resto",
+  "plan_indice": 373
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-12-04 09:00",
+  "grupo": "resto",
+  "plan_indice": 374
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-14 11:00",
+  "grupo": "resto",
+  "plan_indice": 302
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-10-27 08:00",
+  "grupo": "resto",
+  "plan_indice": 376
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-12-04 11:00",
+  "grupo": "resto",
+  "plan_indice": 313
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-04-06 17:00",
+  "grupo": "resto",
+  "plan_indice": 369
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-24 14:00",
+  "grupo": "resto",
+  "plan_indice": 380
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-07-26 06:00",
+  "grupo": "resto",
+  "plan_indice": 382
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-07-04 10:00",
+  "grupo": "resto",
+  "plan_indice": 384
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-15 09:00",
+  "grupo": "resto",
+  "plan_indice": 386
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-06-05 14:00",
+  "grupo": "resto",
+  "plan_indice": 388
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-11 15:00",
+  "grupo": "resto",
+  "plan_indice": 389
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-07-07 14:00",
+  "grupo": "resto",
+  "plan_indice": 392
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-07 15:00",
+  "grupo": "resto",
+  "plan_indice": 323
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-13 12:00",
+  "grupo": "resto",
+  "plan_indice": 396
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-08-22 09:00",
+  "grupo": "resto",
+  "plan_indice": 364
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-11-12 08:00",
+  "grupo": "resto",
+  "plan_indice": 399
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-05-10 16:00",
+  "grupo": "resto",
+  "plan_indice": 378
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-12 07:00",
+  "grupo": "resto",
+  "plan_indice": 401
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-19 14:00",
+  "grupo": "resto",
+  "plan_indice": 326
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-21 13:00",
+  "grupo": "resto",
+  "plan_indice": 316
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-13 10:00",
+  "grupo": "resto",
+  "plan_indice": 405
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-07-04 17:00",
+  "grupo": "resto",
+  "plan_indice": 408
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-10-11 14:00",
+  "grupo": "resto",
+  "plan_indice": 353
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-06-08 16:00",
+  "grupo": "resto",
+  "plan_indice": 410
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-28 11:00",
+  "grupo": "resto",
+  "plan_indice": 412
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-17 12:00",
+  "grupo": "resto",
+  "plan_indice": 414
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-04-28 10:00",
+  "grupo": "resto",
+  "plan_indice": 339
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-11-11 15:00",
+  "grupo": "resto",
+  "plan_indice": 342
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-06-07 07:00",
+  "grupo": "resto",
+  "plan_indice": 381
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-08-25 13:00",
+  "grupo": "resto",
+  "plan_indice": 419
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-05-28 07:00",
+  "grupo": "resto",
+  "plan_indice": 357
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-10-20 06:00",
+  "grupo": "resto",
+  "plan_indice": 417
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-10-21 09:00",
+  "grupo": "resto",
+  "plan_indice": 367
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-04-17 17:00",
+  "grupo": "resto",
+  "plan_indice": 424
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-09-02 13:00",
+  "grupo": "resto",
+  "plan_indice": 425
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-09-18 13:00",
+  "grupo": "resto",
+  "plan_indice": 422
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-06-16 16:00",
+  "grupo": "resto",
+  "plan_indice": 391
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-19 14:00",
+  "grupo": "resto",
+  "plan_indice": 428
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-08-22 12:00",
+  "grupo": "resto",
+  "plan_indice": 430
+ },
+ {
+  "caso": "E5",
+  "fecha": "2025-11-07 06:00",
+  "grupo": "resto",
+  "plan_indice": 402
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-06-29 17:00",
+  "grupo": "resto",
+  "plan_indice": 432
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-04-19 09:00",
+  "grupo": "resto",
+  "plan_indice": 427
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-11-17 11:00",
+  "grupo": "resto",
+  "plan_indice": 434
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-06-26 07:00",
+  "grupo": "resto",
+  "plan_indice": 394
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-10 13:00",
+  "grupo": "resto",
+  "plan_indice": 437
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-06-24 17:00",
+  "grupo": "resto",
+  "plan_indice": 438
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-15 13:00",
+  "grupo": "resto",
+  "plan_indice": 411
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-10-30 11:00",
+  "grupo": "resto",
+  "plan_indice": 441
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-04-11 12:00",
+  "grupo": "resto",
+  "plan_indice": 444
+ },
+ {
+  "caso": "P1",
+  "fecha": "2025-09-16 14:00",
+  "grupo": "resto",
+  "plan_indice": 448
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-10-31 12:00",
+  "grupo": "resto",
+  "plan_indice": 450
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-24 12:00",
+  "grupo": "resto",
+  "plan_indice": 439
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-19 09:00",
+  "grupo": "resto",
+  "plan_indice": 453
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-06-29 09:00",
+  "grupo": "resto",
+  "plan_indice": 454
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-09-24 08:00",
+  "grupo": "resto",
+  "plan_indice": 395
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-10-26 16:00",
+  "grupo": "resto",
+  "plan_indice": 457
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-07-25 13:00",
+  "grupo": "resto",
+  "plan_indice": 452
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-10-29 10:00",
+  "grupo": "resto",
+  "plan_indice": 459
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-04-30 07:00",
+  "grupo": "resto",
+  "plan_indice": 461
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-09-25 10:00",
+  "grupo": "resto",
+  "plan_indice": 463
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-04-17 17:00",
+  "grupo": "resto",
+  "plan_indice": 403
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-10-27 16:00",
+  "grupo": "resto",
+  "plan_indice": 467
+ },
+ {
+  "caso": "SINU",
+  "fecha": "2025-06-28 16:00",
+  "grupo": "resto",
+  "plan_indice": 469
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-09-02 14:00",
+  "grupo": "resto",
+  "plan_indice": 470
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-05-22 08:00",
+  "grupo": "resto",
+  "plan_indice": 406
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-11-01 09:00",
+  "grupo": "resto",
+  "plan_indice": 472
+ },
+ {
+  "caso": "P2",
+  "fecha": "2025-04-14 10:00",
+  "grupo": "resto",
+  "plan_indice": 475
+ },
+ {
+  "caso": "CV2",
+  "fecha": "2025-07-17 09:00",
+  "grupo": "resto",
+  "plan_indice": 478
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-09-22 15:00",
+  "grupo": "resto",
+  "plan_indice": 480
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-09-07 13:00",
+  "grupo": "resto",
+  "plan_indice": 482
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-06-20 13:00",
+  "grupo": "resto",
+  "plan_indice": 483
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-06-24 09:00",
+  "grupo": "resto",
+  "plan_indice": 415
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-07-29 10:00",
+  "grupo": "resto",
+  "plan_indice": 485
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-12 11:00",
+  "grupo": "resto",
+  "plan_indice": 420
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-08-08 09:00",
+  "grupo": "resto",
+  "plan_indice": 489
+ },
+ {
+  "caso": "K1",
+  "fecha": "2025-05-04 14:00",
+  "grupo": "resto",
+  "plan_indice": 491
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-09-16 13:00",
+  "grupo": "resto",
+  "plan_indice": 492
+ },
+ {
+  "caso": "E0",
+  "fecha": "2025-12-02 12:00",
+  "grupo": "resto",
+  "plan_indice": 488
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-25 09:00",
+  "grupo": "resto",
+  "plan_indice": 466
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-05-25 16:00",
+  "grupo": "resto",
+  "plan_indice": 433
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-11-20 15:00",
+  "grupo": "resto",
+  "plan_indice": 443
+ },
+ {
+  "caso": "N1",
+  "fecha": "2025-09-18 11:00",
+  "grupo": "resto",
+  "plan_indice": 446
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-04-16 08:00",
+  "grupo": "resto",
+  "plan_indice": 460
+ },
+ {
+  "caso": "E4",
+  "fecha": "2025-08-12 08:00",
+  "grupo": "resto",
+  "plan_indice": 447
+ },
+ {
+  "caso": "I1",
+  "fecha": "2025-08-03 12:00",
+  "grupo": "resto",
+  "plan_indice": 474
+ },
+ {
+  "caso": "E2",
+  "fecha": "2025-08-29 16:00",
+  "grupo": "resto",
+  "plan_indice": 464
+ },
+ {
+  "caso": "E1",
+  "fecha": "2025-08-04 15:00",
+  "grupo": "resto",
+  "plan_indice": 476
+ },
+ {
+  "caso": "E3",
+  "fecha": "2025-10-20 13:00",
+  "grupo": "resto",
+  "plan_indice": 487
+ }
+]

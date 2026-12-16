@@ -77,6 +77,20 @@ def main() -> int:
         s["commit"] = prov["commit"]
     salida = Path(a.salida).resolve()
     salida.mkdir(parents=True, exist_ok=True)
+    # Retoma: salta las horas que ya tienen resultado en un m_a3_piso_*.json
+    # previo de la misma salida (por ejemplo, si el servidor se reinicio).
+    hechas = set()
+    for previo in sorted(salida.glob("m_a3_piso_*.json")):
+        for res in json.loads(previo.read_text(encoding="utf-8")):
+            if res.get("estado") and "plan_indice_m_a3" in res.get("spec", {}):
+                hechas.add(int(res["spec"]["plan_indice_m_a3"]))
+    total = len(pend)
+    pend = [(k, s) for k, s in pend if s["plan_indice_m_a3"] not in hechas]
+    print(f"  ya hechas en esta salida: {total - len(pend)}; por correr: {len(pend)}",
+          flush=True)
+    if not pend:
+        print("  PLAN COMPLETO", flush=True)
+        return 0
     sello = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     destino = salida / f"m_a3_piso_{sello}.json"
     (salida / f"procedencia_{sello}.json").write_text(json.dumps(prov, indent=1),

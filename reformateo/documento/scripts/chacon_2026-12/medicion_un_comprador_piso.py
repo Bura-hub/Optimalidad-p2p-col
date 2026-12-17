@@ -16,6 +16,14 @@ Uso, desde la raiz del repositorio:
   python -u reformateo/documento/scripts/chacon_2026-12/medicion_un_comprador_piso.py \
       --m-a3 SALIDAS_SERVIDOR/chacon_2026-12/horizonte/m_a3_2026-12-15_032545.json \
       --salida SALIDAS_SERVIDOR/chacon_2026-12/un_comprador_piso --procesos 16 [--seco]
+
+Mas tiempo (17-dic-2026): si una hora de la lista trae "teq_max", sus cortes se
+alargan doblando el ultimo despues de 0,16 hasta ese tiempo equivalente, y la
+medicion se llama M-A3-PISO-LARGA. El estado sigue juzgandose en los tiempos
+equivalentes 80 y 160 del criterio fijado; los puntos nuevos quedan en la traza
+para reportar aparte la hora dentro con mas tiempo. --tope-hora cambia el tope
+de cada hora. Lista: horas_mas_tiempo.json (35 cortadas por el tope, 27 lentas y
+5 que oscilan y cuestan segundos), ordenada de mayor a menor costo estimado.
 """
 import argparse
 import copy
@@ -32,7 +40,18 @@ sys.path.insert(0, str(CONS))
 sys.path.insert(0, str(RAIZ))
 
 
-def especificaciones(m_a3: Path, lista: Path) -> list:
+def cortes_hasta(cortes: list, teq_max: float, k: float) -> list:
+    """Los cortes de M-A3 y, despues de 0,16, el doble del ultimo hasta teq_max.
+    Los tiempos equivalentes 80 y 160 del criterio fijado no cambian."""
+    c = list(cortes)
+    while c[-1] * k < teq_max - 1e-9:
+        c.append(round(c[-1] * 2, 10))
+    if abs(c[-1] * k - teq_max) > 1e-6:
+        raise ValueError(f"teq_max {teq_max} no es 160 por una potencia de 2")
+    return c
+
+
+def especificaciones(m_a3: Path, lista: Path, tope_hora: float = 0.0) -> list:
     corridas = json.loads(m_a3.read_text(encoding="utf-8"))
     por_indice = {int(r["plan_indice"]): r for r in corridas}
     sel = json.loads(lista.read_text(encoding="utf-8"))
@@ -46,6 +65,13 @@ def especificaciones(m_a3: Path, lista: Path) -> list:
         sp["familia"] = "V4a piso (costo del vendedor = piso)"
         sp["etq"] = sp.get("etq", "") + " PISO"
         sp["medicion"] = "M-A3-PISO"
+        if "teq_max" in h:
+            kl = float(sp["var"].get("k_lento", 1.0))
+            sp["cortes"] = cortes_hasta(sp["cortes"], float(h["teq_max"]), kl)
+            sp["medicion"] = "M-A3-PISO-LARGA"
+            sp["etq"] += f" LARGA teq {float(h['teq_max']):g}"
+        if tope_hora > 0:
+            sp["tope"] = float(tope_hora)
         sp["grupo_piso"] = h["grupo"]
         sp["plan_indice_m_a3"] = int(h["plan_indice"])
         fuera.append((k, sp))
@@ -59,16 +85,20 @@ def main() -> int:
     ap.add_argument("--salida", required=True)
     ap.add_argument("--procesos", type=int, default=16)
     ap.add_argument("--tope-total", type=float, default=0.0)
+    ap.add_argument("--tope-hora", type=float, default=0.0,
+                    help="(s) tope de cada hora; 0 = el de M-A3")
     ap.add_argument("--seco", action="store_true")
     a = ap.parse_args()
-    pend = especificaciones(Path(a.m_a3), Path(a.lista))
-    n_obj = sum(1 for _k, s in pend if s["grupo_piso"] == "objetivo")
-    print(f"M-A3-PISO: {len(pend)} horas ({n_obj} objetivo, {len(pend) - n_obj} "
-          f"control); b_vend = PISO; {a.procesos} procesos", flush=True)
+    pend = especificaciones(Path(a.m_a3), Path(a.lista), a.tope_hora)
+    grupos = {}
+    for _k, s in pend:
+        grupos[s["grupo_piso"]] = grupos.get(s["grupo_piso"], 0) + 1
+    print(f"{pend[0][1]['medicion'] if pend else 'M-A3-PISO'}: {len(pend)} horas "
+          f"{grupos}; b_vend = PISO; {a.procesos} procesos", flush=True)
     if a.seco:
-        for k, s in pend[:3]:
-            print(f"  [SECO] {k}: {s['caso']} {s['fecha']} {s['grupo']} "
-                  f"var={s['var']} tope={s['tope']}", flush=True)
+        for k, s in pend:
+            print(f"  [SECO] {k}: {s['caso']} {s['fecha']} {s['grupo']} {s['grupo_piso']} "
+                  f"var={s['var']} cortes={s['cortes']} tope={s['tope']}", flush=True)
         return 0
     import corre_mediciones as CM
     import medicion_horizonte as MH

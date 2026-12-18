@@ -1,0 +1,2974 @@
+[
+ {
+  "plan_indice": 41,
+  "caso": "E1",
+  "fecha": "2025-09-22 10:00",
+  "grupo": "cara_sorteada",
+  "tipo": "topados",
+  "costo_estimado_s": 17386
+ },
+ {
+  "plan_indice": 302,
+  "caso": "P2",
+  "fecha": "2025-06-14 11:00",
+  "grupo": "cara_sorteada",
+  "tipo": "suma_no_cabe",
+  "costo_estimado_s": 10756
+ },
+ {
+  "plan_indice": 6,
+  "caso": "I1",
+  "fecha": "2025-04-19 09:00",
+  "grupo": "cara_sorteada",
+  "tipo": "compradores_cortos",
+  "costo_estimado_s": 10284
+ },
+ {
+  "plan_indice": 326,
+  "caso": "N1",
+  "fecha": "2025-11-19 14:00",
+  "grupo": "cara_sorteada",
+  "tipo": "compradores_cortos",
+  "costo_estimado_s": 9985
+ },
+ {
+  "plan_indice": 218,
+  "caso": "I1",
+  "fecha": "2025-07-25 08:00",
+  "grupo": "cara_sorteada",
+  "tipo": "excluidos",
+  "costo_estimado_s": 3200
+ },
+ {
+  "plan_indice": 22,
+  "caso": "E3",
+  "fecha": "2025-09-23 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1799
+ },
+ {
+  "plan_indice": 308,
+  "caso": "E1",
+  "fecha": "2025-05-27 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1751
+ },
+ {
+  "plan_indice": 108,
+  "caso": "E4",
+  "fecha": "2025-10-30 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1730
+ },
+ {
+  "plan_indice": 297,
+  "caso": "P1",
+  "fecha": "2025-10-01 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1728
+ },
+ {
+  "plan_indice": 398,
+  "caso": "E1",
+  "fecha": "2025-09-26 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1728
+ },
+ {
+  "plan_indice": 54,
+  "caso": "K1",
+  "fecha": "2025-08-07 10:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1721
+ },
+ {
+  "plan_indice": 100,
+  "caso": "E4",
+  "fecha": "2025-10-08 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1702
+ },
+ {
+  "plan_indice": 452,
+  "caso": "K1",
+  "fecha": "2025-07-25 13:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1683
+ },
+ {
+  "plan_indice": 176,
+  "caso": "E2",
+  "fecha": "2025-10-09 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1571
+ },
+ {
+  "plan_indice": 317,
+  "caso": "E1",
+  "fecha": "2025-05-12 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1571
+ },
+ {
+  "plan_indice": 481,
+  "caso": "E3",
+  "fecha": "2025-04-08 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1515
+ },
+ {
+  "plan_indice": 271,
+  "caso": "P2",
+  "fecha": "2025-10-05 08:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1442
+ },
+ {
+  "plan_indice": 369,
+  "caso": "E5",
+  "fecha": "2025-04-06 17:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1411
+ },
+ {
+  "plan_indice": 27,
+  "caso": "E0",
+  "fecha": "2025-04-05 14:00",
+  "grupo": "barata",
+  "tipo": "suma_no_cabe",
+  "costo_estimado_s": 1396
+ },
+ {
+  "plan_indice": 106,
+  "caso": "E5",
+  "fecha": "2025-05-12 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1384
+ },
+ {
+  "plan_indice": 64,
+  "caso": "E2",
+  "fecha": "2025-04-04 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1330
+ },
+ {
+  "plan_indice": 182,
+  "caso": "E4",
+  "fecha": "2025-12-15 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1301
+ },
+ {
+  "plan_indice": 439,
+  "caso": "CV2",
+  "fecha": "2025-07-24 12:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1281
+ },
+ {
+  "plan_indice": 436,
+  "caso": "E4",
+  "fecha": "2025-09-24 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1276
+ },
+ {
+  "plan_indice": 115,
+  "caso": "E0",
+  "fecha": "2025-07-25 13:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1263
+ },
+ {
+  "plan_indice": 7,
+  "caso": "E3",
+  "fecha": "2025-08-11 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1205
+ },
+ {
+  "plan_indice": 25,
+  "caso": "P2",
+  "fecha": "2025-06-21 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1203
+ },
+ {
+  "plan_indice": 471,
+  "caso": "E4",
+  "fecha": "2025-09-24 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1175
+ },
+ {
+  "plan_indice": 307,
+  "caso": "E0",
+  "fecha": "2025-07-19 15:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 1120
+ },
+ {
+  "plan_indice": 329,
+  "caso": "P2",
+  "fecha": "2025-04-16 11:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 1087,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 493,
+  "caso": "E5",
+  "fecha": "2025-11-11 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 976
+ },
+ {
+  "plan_indice": 84,
+  "caso": "E1",
+  "fecha": "2025-11-25 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 964
+ },
+ {
+  "plan_indice": 70,
+  "caso": "E3",
+  "fecha": "2025-06-26 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 950
+ },
+ {
+  "plan_indice": 0,
+  "caso": "CV2",
+  "fecha": "2025-10-11 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 947
+ },
+ {
+  "plan_indice": 362,
+  "caso": "E2",
+  "fecha": "2025-04-10 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 927
+ },
+ {
+  "plan_indice": 228,
+  "caso": "P1",
+  "fecha": "2025-06-03 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 922
+ },
+ {
+  "plan_indice": 488,
+  "caso": "E0",
+  "fecha": "2025-12-02 12:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 919
+ },
+ {
+  "plan_indice": 314,
+  "caso": "E4",
+  "fecha": "2025-11-12 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 908
+ },
+ {
+  "plan_indice": 166,
+  "caso": "E2",
+  "fecha": "2025-07-23 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 863
+ },
+ {
+  "plan_indice": 5,
+  "caso": "E0",
+  "fecha": "2025-05-24 13:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 752
+ },
+ {
+  "plan_indice": 458,
+  "caso": "P1",
+  "fecha": "2025-05-29 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 747
+ },
+ {
+  "plan_indice": 188,
+  "caso": "P1",
+  "fecha": "2025-10-08 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 718
+ },
+ {
+  "plan_indice": 440,
+  "caso": "E3",
+  "fecha": "2025-11-06 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 690
+ },
+ {
+  "plan_indice": 431,
+  "caso": "P1",
+  "fecha": "2025-10-14 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 686
+ },
+ {
+  "plan_indice": 473,
+  "caso": "N1",
+  "fecha": "2025-08-03 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 684
+ },
+ {
+  "plan_indice": 3,
+  "caso": "E3",
+  "fecha": "2025-12-07 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 661
+ },
+ {
+  "plan_indice": 152,
+  "caso": "SINU",
+  "fecha": "2025-11-30 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 607
+ },
+ {
+  "plan_indice": 222,
+  "caso": "CV2",
+  "fecha": "2025-06-29 10:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 592
+ },
+ {
+  "plan_indice": 193,
+  "caso": "E2",
+  "fecha": "2025-08-06 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 532
+ },
+ {
+  "plan_indice": 66,
+  "caso": "E3",
+  "fecha": "2025-11-09 06:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 472
+ },
+ {
+  "plan_indice": 212,
+  "caso": "P1",
+  "fecha": "2025-10-29 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 435
+ },
+ {
+  "plan_indice": 35,
+  "caso": "E3",
+  "fecha": "2025-04-28 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 401
+ },
+ {
+  "plan_indice": 211,
+  "caso": "E1",
+  "fecha": "2025-04-18 07:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 400
+ },
+ {
+  "plan_indice": 184,
+  "caso": "P1",
+  "fecha": "2025-05-13 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 399
+ },
+ {
+  "plan_indice": 427,
+  "caso": "E0",
+  "fecha": "2025-04-19 09:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 390
+ },
+ {
+  "plan_indice": 162,
+  "caso": "SINU",
+  "fecha": "2025-11-01 10:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 379
+ },
+ {
+  "plan_indice": 29,
+  "caso": "P1",
+  "fecha": "2025-05-17 07:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 339
+ },
+ {
+  "plan_indice": 131,
+  "caso": "E5",
+  "fecha": "2025-04-28 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 274
+ },
+ {
+  "plan_indice": 475,
+  "caso": "P2",
+  "fecha": "2025-04-14 10:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 223,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 404,
+  "caso": "E5",
+  "fecha": "2025-04-18 17:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 216
+ },
+ {
+  "plan_indice": 477,
+  "caso": "P1",
+  "fecha": "2025-06-28 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 203
+ },
+ {
+  "plan_indice": 144,
+  "caso": "E2",
+  "fecha": "2025-11-25 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 196
+ },
+ {
+  "plan_indice": 289,
+  "caso": "P1",
+  "fecha": "2025-05-20 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 178
+ },
+ {
+  "plan_indice": 383,
+  "caso": "P1",
+  "fecha": "2025-06-22 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 154
+ },
+ {
+  "plan_indice": 169,
+  "caso": "P1",
+  "fecha": "2025-10-10 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 150
+ },
+ {
+  "plan_indice": 319,
+  "caso": "E3",
+  "fecha": "2025-10-02 16:00",
+  "grupo": "barata",
+  "tipo": "topados",
+  "costo_estimado_s": 149
+ },
+ {
+  "plan_indice": 69,
+  "caso": "CV2",
+  "fecha": "2025-10-11 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 107,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 442,
+  "caso": "SINU",
+  "fecha": "2025-12-07 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 97
+ },
+ {
+  "plan_indice": 263,
+  "caso": "E4",
+  "fecha": "2025-06-12 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 47
+ },
+ {
+  "plan_indice": 80,
+  "caso": "E3",
+  "fecha": "2025-05-15 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 39
+ },
+ {
+  "plan_indice": 134,
+  "caso": "E5",
+  "fecha": "2025-09-09 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 39
+ },
+ {
+  "plan_indice": 75,
+  "caso": "E3",
+  "fecha": "2025-06-19 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 36
+ },
+ {
+  "plan_indice": 89,
+  "caso": "E5",
+  "fecha": "2025-07-22 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 36
+ },
+ {
+  "plan_indice": 150,
+  "caso": "E4",
+  "fecha": "2025-04-25 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 35
+ },
+ {
+  "plan_indice": 454,
+  "caso": "E0",
+  "fecha": "2025-06-29 09:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 35
+ },
+ {
+  "plan_indice": 116,
+  "caso": "E4",
+  "fecha": "2025-10-27 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 31
+ },
+ {
+  "plan_indice": 226,
+  "caso": "P1",
+  "fecha": "2025-05-23 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 31
+ },
+ {
+  "plan_indice": 118,
+  "caso": "E1",
+  "fecha": "2025-07-25 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 30
+ },
+ {
+  "plan_indice": 204,
+  "caso": "E3",
+  "fecha": "2025-07-16 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 30
+ },
+ {
+  "plan_indice": 281,
+  "caso": "E1",
+  "fecha": "2025-07-30 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 30
+ },
+ {
+  "plan_indice": 128,
+  "caso": "E1",
+  "fecha": "2025-07-22 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 29
+ },
+ {
+  "plan_indice": 53,
+  "caso": "P1",
+  "fecha": "2025-11-24 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 28
+ },
+ {
+  "plan_indice": 189,
+  "caso": "E3",
+  "fecha": "2025-05-20 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 27
+ },
+ {
+  "plan_indice": 208,
+  "caso": "E4",
+  "fecha": "2025-11-18 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 26
+ },
+ {
+  "plan_indice": 221,
+  "caso": "P2",
+  "fecha": "2025-07-29 11:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 26
+ },
+ {
+  "plan_indice": 12,
+  "caso": "E2",
+  "fecha": "2025-05-12 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 25
+ },
+ {
+  "plan_indice": 14,
+  "caso": "E3",
+  "fecha": "2025-07-18 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 25
+ },
+ {
+  "plan_indice": 294,
+  "caso": "E3",
+  "fecha": "2025-06-25 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 25
+ },
+ {
+  "plan_indice": 322,
+  "caso": "E3",
+  "fecha": "2025-05-28 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 25
+ },
+ {
+  "plan_indice": 327,
+  "caso": "E2",
+  "fecha": "2025-06-24 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 25
+ },
+ {
+  "plan_indice": 1,
+  "caso": "E1",
+  "fecha": "2025-07-11 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 24,
+  "teq_max": 1280
+ },
+ {
+  "plan_indice": 9,
+  "caso": "E2",
+  "fecha": "2025-07-10 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 24
+ },
+ {
+  "plan_indice": 11,
+  "caso": "CV2",
+  "fecha": "2025-07-01 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 24
+ },
+ {
+  "plan_indice": 13,
+  "caso": "E0",
+  "fecha": "2025-08-05 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 24
+ },
+ {
+  "plan_indice": 76,
+  "caso": "I1",
+  "fecha": "2025-11-06 08:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 24
+ },
+ {
+  "plan_indice": 239,
+  "caso": "E3",
+  "fecha": "2025-05-29 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 24
+ },
+ {
+  "plan_indice": 2,
+  "caso": "N1",
+  "fecha": "2025-12-12 07:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 23
+ },
+ {
+  "plan_indice": 23,
+  "caso": "E0",
+  "fecha": "2025-08-12 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 23
+ },
+ {
+  "plan_indice": 47,
+  "caso": "N1",
+  "fecha": "2025-05-18 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 23
+ },
+ {
+  "plan_indice": 237,
+  "caso": "E2",
+  "fecha": "2025-10-31 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 23
+ },
+ {
+  "plan_indice": 4,
+  "caso": "CV2",
+  "fecha": "2025-07-29 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 22
+ },
+ {
+  "plan_indice": 26,
+  "caso": "K1",
+  "fecha": "2025-07-04 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 22
+ },
+ {
+  "plan_indice": 43,
+  "caso": "N1",
+  "fecha": "2025-11-11 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 22
+ },
+ {
+  "plan_indice": 45,
+  "caso": "K1",
+  "fecha": "2025-07-19 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 22
+ },
+ {
+  "plan_indice": 8,
+  "caso": "SINU",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 21,
+  "caso": "E0",
+  "fecha": "2025-12-03 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 21,
+  "teq_max": 5120
+ },
+ {
+  "plan_indice": 24,
+  "caso": "E0",
+  "fecha": "2025-06-22 08:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 32,
+  "caso": "E0",
+  "fecha": "2025-10-01 12:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 40,
+  "caso": "E0",
+  "fecha": "2025-10-23 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 65,
+  "caso": "SINU",
+  "fecha": "2025-07-26 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 21,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 68,
+  "caso": "E0",
+  "fecha": "2025-09-03 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 164,
+  "caso": "P2",
+  "fecha": "2025-06-11 10:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 410,
+  "caso": "P2",
+  "fecha": "2025-06-08 16:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 445,
+  "caso": "N1",
+  "fecha": "2025-04-22 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 21
+ },
+ {
+  "plan_indice": 10,
+  "caso": "E3",
+  "fecha": "2025-11-13 06:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 15,
+  "caso": "E0",
+  "fecha": "2025-08-19 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 30,
+  "caso": "I1",
+  "fecha": "2025-11-03 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 79,
+  "caso": "P1",
+  "fecha": "2025-09-15 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 83,
+  "caso": "E2",
+  "fecha": "2025-07-29 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 92,
+  "caso": "CV2",
+  "fecha": "2025-07-17 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 95,
+  "caso": "N1",
+  "fecha": "2025-04-18 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 98,
+  "caso": "P2",
+  "fecha": "2025-10-09 11:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 20,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 284,
+  "caso": "E1",
+  "fecha": "2025-10-17 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 388,
+  "caso": "I1",
+  "fecha": "2025-06-05 14:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 20
+ },
+ {
+  "plan_indice": 39,
+  "caso": "E3",
+  "fecha": "2025-08-28 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 56,
+  "caso": "E0",
+  "fecha": "2025-09-27 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 57,
+  "caso": "E1",
+  "fecha": "2025-12-04 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 93,
+  "caso": "E4",
+  "fecha": "2025-06-06 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 94,
+  "caso": "E1",
+  "fecha": "2025-09-17 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 97,
+  "caso": "K1",
+  "fecha": "2025-08-26 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 125,
+  "caso": "E2",
+  "fecha": "2025-10-29 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 139,
+  "caso": "SINU",
+  "fecha": "2025-09-26 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 148,
+  "caso": "E4",
+  "fecha": "2025-05-19 09:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 157,
+  "caso": "N1",
+  "fecha": "2025-04-30 08:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 170,
+  "caso": "E3",
+  "fecha": "2025-10-21 06:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 173,
+  "caso": "E2",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 279,
+  "caso": "I1",
+  "fecha": "2025-06-09 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 280,
+  "caso": "CV2",
+  "fecha": "2025-07-09 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 469,
+  "caso": "SINU",
+  "fecha": "2025-06-28 16:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 470,
+  "caso": "E0",
+  "fecha": "2025-09-02 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 19
+ },
+ {
+  "plan_indice": 20,
+  "caso": "E2",
+  "fecha": "2025-09-07 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 34,
+  "caso": "N1",
+  "fecha": "2025-07-17 17:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 44,
+  "caso": "P2",
+  "fecha": "2025-12-07 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 85,
+  "caso": "SINU",
+  "fecha": "2025-09-25 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 109,
+  "caso": "SINU",
+  "fecha": "2025-11-30 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 640
+ },
+ {
+  "plan_indice": 113,
+  "caso": "SINU",
+  "fecha": "2025-11-25 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 133,
+  "caso": "E0",
+  "fecha": "2025-06-28 07:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 18,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 135,
+  "caso": "E1",
+  "fecha": "2025-10-07 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 155,
+  "caso": "I1",
+  "fecha": "2025-10-26 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 165,
+  "caso": "E0",
+  "fecha": "2025-08-10 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 168,
+  "caso": "SINU",
+  "fecha": "2025-07-11 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 203,
+  "caso": "P1",
+  "fecha": "2025-10-11 06:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 5120
+ },
+ {
+  "plan_indice": 207,
+  "caso": "I1",
+  "fecha": "2025-08-15 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 231,
+  "caso": "K1",
+  "fecha": "2025-09-03 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 238,
+  "caso": "I1",
+  "fecha": "2025-07-12 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 243,
+  "caso": "K1",
+  "fecha": "2025-08-10 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 245,
+  "caso": "SINU",
+  "fecha": "2025-04-20 13:00",
+  "grupo": "barata",
+  "tipo": "cuantal",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 258,
+  "caso": "SINU",
+  "fecha": "2025-10-30 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 268,
+  "caso": "E1",
+  "fecha": "2025-11-26 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 269,
+  "caso": "E4",
+  "fecha": "2025-10-16 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 273,
+  "caso": "E5",
+  "fecha": "2025-10-08 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 275,
+  "caso": "SINU",
+  "fecha": "2025-09-24 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 276,
+  "caso": "E3",
+  "fecha": "2025-04-20 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 277,
+  "caso": "E0",
+  "fecha": "2025-08-22 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 283,
+  "caso": "SINU",
+  "fecha": "2025-08-28 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 298,
+  "caso": "E1",
+  "fecha": "2025-11-27 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 304,
+  "caso": "P1",
+  "fecha": "2025-05-06 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 310,
+  "caso": "K1",
+  "fecha": "2025-10-26 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 315,
+  "caso": "K1",
+  "fecha": "2025-07-04 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 336,
+  "caso": "K1",
+  "fecha": "2025-05-29 14:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 337,
+  "caso": "E2",
+  "fecha": "2025-08-15 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 419,
+  "caso": "SINU",
+  "fecha": "2025-08-25 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 437,
+  "caso": "K1",
+  "fecha": "2025-07-10 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 438,
+  "caso": "E3",
+  "fecha": "2025-06-24 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 467,
+  "caso": "E1",
+  "fecha": "2025-10-27 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 472,
+  "caso": "E0",
+  "fecha": "2025-11-01 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 478,
+  "caso": "CV2",
+  "fecha": "2025-07-17 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 489,
+  "caso": "E0",
+  "fecha": "2025-08-08 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 491,
+  "caso": "K1",
+  "fecha": "2025-05-04 14:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 18
+ },
+ {
+  "plan_indice": 492,
+  "caso": "E2",
+  "fecha": "2025-09-16 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 18,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 16,
+  "caso": "I1",
+  "fecha": "2025-05-31 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 28,
+  "caso": "I1",
+  "fecha": "2025-04-12 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 52,
+  "caso": "E0",
+  "fecha": "2025-08-15 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 63,
+  "caso": "SINU",
+  "fecha": "2025-08-12 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 72,
+  "caso": "E2",
+  "fecha": "2025-09-30 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 103,
+  "caso": "E1",
+  "fecha": "2025-10-04 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 104,
+  "caso": "I1",
+  "fecha": "2025-08-08 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 119,
+  "caso": "I1",
+  "fecha": "2025-11-20 12:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 132,
+  "caso": "K1",
+  "fecha": "2025-07-18 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 205,
+  "caso": "K1",
+  "fecha": "2025-08-01 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 223,
+  "caso": "E0",
+  "fecha": "2025-07-25 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 290,
+  "caso": "SINU",
+  "fecha": "2025-09-28 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 318,
+  "caso": "E1",
+  "fecha": "2025-08-10 17:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 345,
+  "caso": "CV2",
+  "fecha": "2025-06-23 08:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 346,
+  "caso": "SINU",
+  "fecha": "2025-04-21 09:00",
+  "grupo": "barata",
+  "tipo": "cuantal",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 368,
+  "caso": "CV2",
+  "fecha": "2025-07-04 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 432,
+  "caso": "CV2",
+  "fecha": "2025-06-29 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 434,
+  "caso": "SINU",
+  "fecha": "2025-11-17 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 482,
+  "caso": "K1",
+  "fecha": "2025-09-07 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 483,
+  "caso": "K1",
+  "fecha": "2025-06-20 13:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 17
+ },
+ {
+  "plan_indice": 50,
+  "caso": "K1",
+  "fecha": "2025-07-05 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 74,
+  "caso": "SINU",
+  "fecha": "2025-09-07 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 77,
+  "caso": "E2",
+  "fecha": "2025-12-02 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 143,
+  "caso": "K1",
+  "fecha": "2025-08-18 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 156,
+  "caso": "E2",
+  "fecha": "2025-09-15 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 172,
+  "caso": "E2",
+  "fecha": "2025-08-19 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 175,
+  "caso": "E1",
+  "fecha": "2025-07-08 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 179,
+  "caso": "E2",
+  "fecha": "2025-04-19 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 190,
+  "caso": "K1",
+  "fecha": "2025-11-23 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 192,
+  "caso": "E5",
+  "fecha": "2025-08-20 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 201,
+  "caso": "E0",
+  "fecha": "2025-10-09 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 241,
+  "caso": "E1",
+  "fecha": "2025-07-27 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 251,
+  "caso": "K1",
+  "fecha": "2025-05-10 11:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 253,
+  "caso": "E0",
+  "fecha": "2025-12-06 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 303,
+  "caso": "E0",
+  "fecha": "2025-09-25 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 330,
+  "caso": "E3",
+  "fecha": "2025-06-17 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 338,
+  "caso": "E3",
+  "fecha": "2025-12-05 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 376,
+  "caso": "N1",
+  "fecha": "2025-10-27 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 380,
+  "caso": "K1",
+  "fecha": "2025-07-24 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 385,
+  "caso": "E4",
+  "fecha": "2025-10-20 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 386,
+  "caso": "CV2",
+  "fecha": "2025-07-15 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 405,
+  "caso": "SINU",
+  "fecha": "2025-09-13 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 428,
+  "caso": "E0",
+  "fecha": "2025-09-19 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16,
+  "teq_max": 640
+ },
+ {
+  "plan_indice": 430,
+  "caso": "K1",
+  "fecha": "2025-08-22 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 16
+ },
+ {
+  "plan_indice": 51,
+  "caso": "E3",
+  "fecha": "2025-07-02 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 88,
+  "caso": "SINU",
+  "fecha": "2025-07-08 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 117,
+  "caso": "SINU",
+  "fecha": "2025-10-26 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 141,
+  "caso": "E4",
+  "fecha": "2025-09-15 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 181,
+  "caso": "CV2",
+  "fecha": "2025-07-19 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 187,
+  "caso": "E0",
+  "fecha": "2025-11-16 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 195,
+  "caso": "I1",
+  "fecha": "2025-11-03 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 217,
+  "caso": "E4",
+  "fecha": "2025-11-05 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 250,
+  "caso": "CV2",
+  "fecha": "2025-07-09 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 296,
+  "caso": "SINU",
+  "fecha": "2025-11-04 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 328,
+  "caso": "N1",
+  "fecha": "2025-11-27 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 347,
+  "caso": "E1",
+  "fecha": "2025-06-30 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 350,
+  "caso": "SINU",
+  "fecha": "2025-09-09 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 354,
+  "caso": "K1",
+  "fecha": "2025-07-06 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 366,
+  "caso": "E2",
+  "fecha": "2025-07-07 07:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 389,
+  "caso": "N1",
+  "fecha": "2025-09-11 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 15
+ },
+ {
+  "plan_indice": 197,
+  "caso": "E1",
+  "fecha": "2025-07-06 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 210,
+  "caso": "E0",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 216,
+  "caso": "I1",
+  "fecha": "2025-08-28 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 335,
+  "caso": "E1",
+  "fecha": "2025-07-14 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 374,
+  "caso": "SINU",
+  "fecha": "2025-12-04 09:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 408,
+  "caso": "N1",
+  "fecha": "2025-07-04 17:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 441,
+  "caso": "SINU",
+  "fecha": "2025-10-30 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 448,
+  "caso": "P1",
+  "fecha": "2025-09-16 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 453,
+  "caso": "SINU",
+  "fecha": "2025-09-19 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 457,
+  "caso": "E2",
+  "fecha": "2025-10-26 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 14,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 461,
+  "caso": "E3",
+  "fecha": "2025-04-30 07:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 14
+ },
+ {
+  "plan_indice": 355,
+  "caso": "E4",
+  "fecha": "2025-04-12 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 12
+ },
+ {
+  "plan_indice": 215,
+  "caso": "E3",
+  "fecha": "2025-07-18 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 11
+ },
+ {
+  "plan_indice": 490,
+  "caso": "E3",
+  "fecha": "2025-06-09 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 11
+ },
+ {
+  "plan_indice": 324,
+  "caso": "P1",
+  "fecha": "2025-12-15 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 10
+ },
+ {
+  "plan_indice": 397,
+  "caso": "E4",
+  "fecha": "2025-05-14 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 10
+ },
+ {
+  "plan_indice": 387,
+  "caso": "E4",
+  "fecha": "2025-11-20 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 9
+ },
+ {
+  "plan_indice": 249,
+  "caso": "E2",
+  "fecha": "2025-12-14 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 8
+ },
+ {
+  "plan_indice": 301,
+  "caso": "CV2",
+  "fecha": "2025-06-30 14:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 8
+ },
+ {
+  "plan_indice": 311,
+  "caso": "E3",
+  "fecha": "2025-07-16 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 7
+ },
+ {
+  "plan_indice": 300,
+  "caso": "E3",
+  "fecha": "2025-07-08 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 5
+ },
+ {
+  "plan_indice": 429,
+  "caso": "P1",
+  "fecha": "2025-12-05 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 4
+ },
+ {
+  "plan_indice": 177,
+  "caso": "CV2",
+  "fecha": "2025-12-04 12:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 3,
+  "teq_max": 2560
+ },
+ {
+  "plan_indice": 370,
+  "caso": "P1",
+  "fecha": "2025-10-22 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 3
+ },
+ {
+  "plan_indice": 224,
+  "caso": "E3",
+  "fecha": "2025-04-29 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 1
+ },
+ {
+  "plan_indice": 36,
+  "caso": "E0",
+  "fecha": "2025-11-16 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 37,
+  "caso": "E1",
+  "fecha": "2025-07-02 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 48,
+  "caso": "E3",
+  "fecha": "2025-08-01 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 58,
+  "caso": "E0",
+  "fecha": "2025-04-13 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 59,
+  "caso": "E0",
+  "fecha": "2025-10-15 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 61,
+  "caso": "P1",
+  "fecha": "2025-09-08 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 71,
+  "caso": "E3",
+  "fecha": "2025-09-16 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0,
+  "teq_max": 640
+ },
+ {
+  "plan_indice": 81,
+  "caso": "E0",
+  "fecha": "2025-08-26 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 86,
+  "caso": "P1",
+  "fecha": "2025-09-29 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 91,
+  "caso": "E0",
+  "fecha": "2025-09-20 12:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 96,
+  "caso": "E1",
+  "fecha": "2025-09-30 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 101,
+  "caso": "E0",
+  "fecha": "2025-08-15 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 107,
+  "caso": "E3",
+  "fecha": "2025-08-06 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 114,
+  "caso": "N1",
+  "fecha": "2025-11-27 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 120,
+  "caso": "E0",
+  "fecha": "2025-10-23 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 122,
+  "caso": "E0",
+  "fecha": "2025-08-30 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0,
+  "teq_max": 640
+ },
+ {
+  "plan_indice": 129,
+  "caso": "E0",
+  "fecha": "2025-09-09 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 138,
+  "caso": "N1",
+  "fecha": "2025-09-07 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 145,
+  "caso": "E0",
+  "fecha": "2025-10-25 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 147,
+  "caso": "E0",
+  "fecha": "2025-04-11 15:00",
+  "grupo": "barata",
+  "tipo": "cuantal",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 149,
+  "caso": "E0",
+  "fecha": "2025-09-26 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 158,
+  "caso": "E4",
+  "fecha": "2025-08-04 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 159,
+  "caso": "SINU",
+  "fecha": "2025-08-05 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 160,
+  "caso": "P1",
+  "fecha": "2025-09-30 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 161,
+  "caso": "E0",
+  "fecha": "2025-11-03 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 171,
+  "caso": "E3",
+  "fecha": "2025-10-05 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 178,
+  "caso": "K1",
+  "fecha": "2025-08-23 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 183,
+  "caso": "K1",
+  "fecha": "2025-08-09 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 199,
+  "caso": "E2",
+  "fecha": "2025-11-20 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 213,
+  "caso": "E0",
+  "fecha": "2025-08-14 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 220,
+  "caso": "N1",
+  "fecha": "2025-06-19 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 225,
+  "caso": "E0",
+  "fecha": "2025-12-14 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 227,
+  "caso": "CV2",
+  "fecha": "2025-05-28 12:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 229,
+  "caso": "CV2",
+  "fecha": "2025-07-06 16:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 230,
+  "caso": "E3",
+  "fecha": "2025-12-14 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 233,
+  "caso": "N1",
+  "fecha": "2025-05-28 10:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 235,
+  "caso": "E0",
+  "fecha": "2025-11-17 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 236,
+  "caso": "K1",
+  "fecha": "2025-05-28 13:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 240,
+  "caso": "E0",
+  "fecha": "2025-11-26 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 244,
+  "caso": "E2",
+  "fecha": "2025-10-20 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 252,
+  "caso": "E2",
+  "fecha": "2025-08-05 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 254,
+  "caso": "SINU",
+  "fecha": "2025-04-20 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 255,
+  "caso": "E0",
+  "fecha": "2025-10-18 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 260,
+  "caso": "P1",
+  "fecha": "2025-08-01 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 262,
+  "caso": "K1",
+  "fecha": "2025-08-23 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 264,
+  "caso": "E0",
+  "fecha": "2025-11-04 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 265,
+  "caso": "E4",
+  "fecha": "2025-10-06 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 270,
+  "caso": "E1",
+  "fecha": "2025-09-18 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 278,
+  "caso": "E5",
+  "fecha": "2025-11-14 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 286,
+  "caso": "E0",
+  "fecha": "2025-10-22 10:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 288,
+  "caso": "N1",
+  "fecha": "2025-08-23 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 292,
+  "caso": "E0",
+  "fecha": "2025-09-03 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 293,
+  "caso": "I1",
+  "fecha": "2025-09-30 11:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 306,
+  "caso": "E0",
+  "fecha": "2025-10-12 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 309,
+  "caso": "CV2",
+  "fecha": "2025-11-26 10:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 312,
+  "caso": "K1",
+  "fecha": "2025-07-07 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 325,
+  "caso": "E0",
+  "fecha": "2025-07-06 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 332,
+  "caso": "E0",
+  "fecha": "2025-07-16 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 333,
+  "caso": "P1",
+  "fecha": "2025-11-05 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 334,
+  "caso": "N1",
+  "fecha": "2025-09-25 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 340,
+  "caso": "SINU",
+  "fecha": "2025-11-25 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 341,
+  "caso": "E3",
+  "fecha": "2025-06-08 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 344,
+  "caso": "N1",
+  "fecha": "2025-07-16 17:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 351,
+  "caso": "SINU",
+  "fecha": "2025-04-15 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 352,
+  "caso": "E1",
+  "fecha": "2025-10-26 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 358,
+  "caso": "E1",
+  "fecha": "2025-10-29 09:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 359,
+  "caso": "E0",
+  "fecha": "2025-07-20 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 360,
+  "caso": "SINU",
+  "fecha": "2025-11-17 15:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 361,
+  "caso": "E0",
+  "fecha": "2025-08-01 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 363,
+  "caso": "P1",
+  "fecha": "2025-04-07 08:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 371,
+  "caso": "E0",
+  "fecha": "2025-07-09 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 372,
+  "caso": "E3",
+  "fecha": "2025-08-20 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 373,
+  "caso": "E0",
+  "fecha": "2025-10-05 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 379,
+  "caso": "E3",
+  "fecha": "2025-12-01 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 382,
+  "caso": "P1",
+  "fecha": "2025-07-26 06:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 384,
+  "caso": "SINU",
+  "fecha": "2025-07-04 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 390,
+  "caso": "N1",
+  "fecha": "2025-11-17 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 392,
+  "caso": "SINU",
+  "fecha": "2025-07-07 14:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0,
+  "teq_max": 640
+ },
+ {
+  "plan_indice": 393,
+  "caso": "E3",
+  "fecha": "2025-04-13 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 396,
+  "caso": "SINU",
+  "fecha": "2025-09-13 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 399,
+  "caso": "E1",
+  "fecha": "2025-11-12 08:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 401,
+  "caso": "N1",
+  "fecha": "2025-11-12 07:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 407,
+  "caso": "N1",
+  "fecha": "2025-10-05 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 412,
+  "caso": "E0",
+  "fecha": "2025-08-28 11:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 413,
+  "caso": "N1",
+  "fecha": "2025-11-06 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 414,
+  "caso": "E0",
+  "fecha": "2025-11-17 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 416,
+  "caso": "E4",
+  "fecha": "2025-06-06 15:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 421,
+  "caso": "E2",
+  "fecha": "2025-08-25 13:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 424,
+  "caso": "CV2",
+  "fecha": "2025-04-17 17:00",
+  "grupo": "barata",
+  "tipo": "interiores",
+  "costo_estimado_s": 0,
+  "teq_max": 320
+ },
+ {
+  "plan_indice": 425,
+  "caso": "K1",
+  "fecha": "2025-09-02 13:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 444,
+  "caso": "E0",
+  "fecha": "2025-04-11 12:00",
+  "grupo": "barata",
+  "tipo": "cuantal",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 449,
+  "caso": "E4",
+  "fecha": "2025-11-03 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 450,
+  "caso": "E0",
+  "fecha": "2025-10-31 12:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 451,
+  "caso": "N1",
+  "fecha": "2025-10-31 07:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 455,
+  "caso": "E1",
+  "fecha": "2025-07-06 11:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 459,
+  "caso": "E2",
+  "fecha": "2025-10-29 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 462,
+  "caso": "N1",
+  "fecha": "2025-05-17 16:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 463,
+  "caso": "SINU",
+  "fecha": "2025-09-25 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 465,
+  "caso": "P1",
+  "fecha": "2025-10-10 14:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 468,
+  "caso": "E1",
+  "fecha": "2025-08-07 12:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 479,
+  "caso": "E1",
+  "fecha": "2025-04-17 09:00",
+  "grupo": "barata",
+  "tipo": "un_comprador",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 480,
+  "caso": "E2",
+  "fecha": "2025-09-22 15:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ },
+ {
+  "plan_indice": 485,
+  "caso": "E0",
+  "fecha": "2025-07-29 10:00",
+  "grupo": "barata",
+  "tipo": "excluidos",
+  "costo_estimado_s": 0
+ }
+]

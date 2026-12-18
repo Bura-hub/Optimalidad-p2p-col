@@ -24,6 +24,16 @@ equivalentes 80 y 160 del criterio fijado; los puntos nuevos quedan en la traza
 para reportar aparte la hora dentro con mas tiempo. --tope-hora cambia el tope
 de cada hora. Lista: horas_mas_tiempo.json (35 cortadas por el tope, 27 lentas y
 5 que oscilan y cuestan segundos), ordenada de mayor a menor costo estimado.
+
+Verificaciones (18-dic-2026): --nivel cambia el arranque de los precios
+("alto" = 90 % de la banda, "bajo" = 10 %, de `arnes`), para ver si la dinamica
+llega a la forma cerrada desde otro punto de partida; --sin-recorte deja en el
+juego a todos los vendedores con inyeccion y a todos los compradores con
+demanda (recorta_vendedores = recorta_compradores = False), para ver si la
+dinamica encuentra sola a los agentes que la forma cerrada elige. --medicion
+pone el nombre de la medicion. Lista: horas_verificacion.json o
+horas_sin_recorte.json (arma_listas_verificacion.py). Cada variante va a su
+propia --salida, porque la retoma se hace por plan_indice.
 """
 import argparse
 import copy
@@ -51,7 +61,9 @@ def cortes_hasta(cortes: list, teq_max: float, k: float) -> list:
     return c
 
 
-def especificaciones(m_a3: Path, lista: Path, tope_hora: float = 0.0) -> list:
+def especificaciones(m_a3: Path, lista: Path, tope_hora: float = 0.0,
+                     nivel: str = "", sin_recorte: bool = False,
+                     medicion: str = "") -> list:
     corridas = json.loads(m_a3.read_text(encoding="utf-8"))
     por_indice = {int(r["plan_indice"]): r for r in corridas}
     sel = json.loads(lista.read_text(encoding="utf-8"))
@@ -72,6 +84,15 @@ def especificaciones(m_a3: Path, lista: Path, tope_hora: float = 0.0) -> list:
             sp["etq"] += f" LARGA teq {float(h['teq_max']):g}"
         if tope_hora > 0:
             sp["tope"] = float(tope_hora)
+        if nivel:
+            sp["nivel"] = nivel
+            sp["etq"] += f" arranque {nivel}"
+        if sin_recorte:
+            sp["recorta_vendedores"] = False
+            sp["recorta_compradores"] = False
+            sp["etq"] += " sin recorte"
+        if medicion:
+            sp["medicion"] = medicion
         sp["grupo_piso"] = h["grupo"]
         sp["plan_indice_m_a3"] = int(h["plan_indice"])
         fuera.append((k, sp))
@@ -87,9 +108,15 @@ def main() -> int:
     ap.add_argument("--tope-total", type=float, default=0.0)
     ap.add_argument("--tope-hora", type=float, default=0.0,
                     help="(s) tope de cada hora; 0 = el de M-A3")
+    ap.add_argument("--nivel", default="", choices=["", "alto", "bajo", "medio"],
+                    help="arranque de los precios; vacio = el de M-A3 (sigma)")
+    ap.add_argument("--sin-recorte", action="store_true",
+                    help="todos los vendedores y compradores en el juego")
+    ap.add_argument("--medicion", default="", help="nombre de la medicion")
     ap.add_argument("--seco", action="store_true")
     a = ap.parse_args()
-    pend = especificaciones(Path(a.m_a3), Path(a.lista), a.tope_hora)
+    pend = especificaciones(Path(a.m_a3), Path(a.lista), a.tope_hora,
+                            a.nivel, a.sin_recorte, a.medicion)
     grupos = {}
     for _k, s in pend:
         grupos[s["grupo_piso"]] = grupos.get(s["grupo_piso"], 0) + 1
@@ -98,7 +125,9 @@ def main() -> int:
     if a.seco:
         for k, s in pend:
             print(f"  [SECO] {k}: {s['caso']} {s['fecha']} {s['grupo']} {s['grupo_piso']} "
-                  f"var={s['var']} cortes={s['cortes']} tope={s['tope']}", flush=True)
+                  f"var={s['var']} nivel={s.get('nivel')} "
+                  f"recorta={s.get('recorta_vendedores', True)}/{s.get('recorta_compradores', True)} "
+                  f"cortes={s['cortes']} tope={s['tope']}", flush=True)
         return 0
     import corre_mediciones as CM
     import medicion_horizonte as MH

@@ -25,9 +25,13 @@ para reportar aparte la hora dentro con mas tiempo. --tope-hora cambia el tope
 de cada hora. Lista: horas_mas_tiempo.json (35 cortadas por el tope, 27 lentas y
 5 que oscilan y cuestan segundos), ordenada de mayor a menor costo estimado.
 
-Verificaciones (18-dic-2026): --nivel cambia el arranque de los precios
-("alto" = 90 % de la banda, "bajo" = 10 %, de `arnes`), para ver si la dinamica
-llega a la forma cerrada desde otro punto de partida; --sin-recorte deja en el
+Verificaciones (18-dic-2026): --nivel cambia el arranque de los precios. El
+que se mide es "reparto" (`preparacion.precios_reparto`): los precios de la
+forma cerrada con el reparto entre compradores movido y la misma suma, para ver
+si la dinamica vuelve a la forma cerrada; con un comprador arranca en "alto"
+(90 % de la banda). Un arranque con otra suma ("alto" o "bajo" con varios
+compradores) no puede llegar por construccion, porque la dinamica casi
+conserva la suma de los precios; --sin-recorte deja en el
 juego a todos los vendedores con inyeccion y a todos los compradores con
 demanda (recorta_vendedores = recorta_compradores = False), para ver si la
 dinamica encuentra sola a los agentes que la forma cerrada elige. --medicion
@@ -108,7 +112,7 @@ def main() -> int:
     ap.add_argument("--tope-total", type=float, default=0.0)
     ap.add_argument("--tope-hora", type=float, default=0.0,
                     help="(s) tope de cada hora; 0 = el de M-A3")
-    ap.add_argument("--nivel", default="", choices=["", "alto", "bajo", "medio"],
+    ap.add_argument("--nivel", default="", choices=["", "alto", "bajo", "medio", "reparto"],
                     help="arranque de los precios; vacio = el de M-A3 (sigma)")
     ap.add_argument("--sin-recorte", action="store_true",
                     help="todos los vendedores y compradores en el juego")

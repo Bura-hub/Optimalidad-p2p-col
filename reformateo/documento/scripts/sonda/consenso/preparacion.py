@@ -84,6 +84,31 @@ def precios_sigma(techo, piso: float, sigma=None) -> np.ndarray:
     return pi0
 
 
+def precios_reparto(techo, piso: float, cerrada_p, fraccion: float = 0.5) -> np.ndarray:
+    """Los precios de la forma cerrada con el reparto movido y la misma suma.
+
+    Se forman parejas: el comprador con mas holgura hacia arriba (techo_i - p_i)
+    recibe precio del que tiene mas holgura hacia abajo (p_i - piso), y se
+    traspasa `fraccion` de la menor de las dos holguras. Se repite con los que
+    quedan, hasta floor(I/2) parejas. La suma no cambia y cada precio queda en
+    su banda. Si ningun comprador tiene holgura, el arranque es la forma cerrada.
+    """
+    techo = np.asarray(techo, float)
+    x = np.asarray(cerrada_p, float)[:techo.size].copy()
+    libres = list(range(techo.size))
+    while len(libres) >= 2:
+        i = max(libres, key=lambda k: techo[k] - x[k])
+        resto = [k for k in libres if k != i]
+        j = max(resto, key=lambda k: x[k] - float(piso))
+        t = fraccion * min(techo[i] - x[i], x[j] - float(piso))
+        if t <= 0.0:
+            break
+        x[i] += t
+        x[j] -= t
+        libres = [k for k in libres if k not in (i, j)]
+    return x
+
+
 def resuelve(e, **opciones):
     """El reposo en forma cerrada de una hora del arnes. Las opciones pasan al
     nucleo tal cual; entre ellas `mu_cuantal` (D71): sin ella, la de
@@ -147,7 +172,9 @@ def prepara(spec, e0=None) -> dict:
       piso_juego           "marginal" (D63, defecto) o "minimo" (la regla
                            anterior, D62);
       nivel                "sigma" (D50, defecto), "c136" (el arranque de
-                           siempre), o "medio" / "alto" / "bajo";
+                           siempre), "medio" / "alto" / "bajo", o "reparto"
+                           (precios de la forma cerrada con el reparto entre
+                           compradores movido y la misma suma; 18-dic-2026);
       sigma                la sigma del nivel y del presupuesto; None = la base;
       recorta_vendedores   True (defecto) deja solo a los que despachan;
       recorta_compradores  True (defecto) saca a los de `excluidos_bajo_piso`.
@@ -248,9 +275,21 @@ def prepara(spec, e0=None) -> dict:
         precios0 = None
     elif nivel in ("medio", "alto", "bajo"):
         precios0 = nivel
+    elif nivel == "reparto":
+        # 18-dic-2026: la dinamica casi conserva la suma de los precios, asi
+        # que un arranque con otra suma no puede llegar a la forma cerrada por
+        # construccion. Este arranca con los precios de la forma cerrada, la
+        # misma suma, y el reparto entre compradores movido por parejas
+        # (precios_reparto). Con un comprador no hay reparto: arranca en "alto".
+        if len(e["techo"]) == 1:
+            precios0 = "alto"
+        else:
+            precios0 = np.append(precios_reparto(
+                e["techo"], piso, referencias["cerrada"]["p"]),
+                float(np.max(e["techo"])))
     else:
         raise ValueError(f"nivel={nivel!r}; use 'sigma', 'c136', 'medio', "
-                         f"'alto' o 'bajo'")
+                         f"'alto', 'bajo' o 'reparto'")
 
     return dict(e=e, precios0=precios0, referencias=referencias,
                 base=_cerrada_a_dict(r0), avisos=avisos, sin_mercado=False,

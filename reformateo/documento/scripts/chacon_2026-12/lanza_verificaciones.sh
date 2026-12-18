@@ -3,10 +3,12 @@
 # servidor compartido (nucleos 16-31, nice 19, ionice ociosa, 16 GB, dentro de
 # tmux). Pedido del autor: «Lista cada una para ejecutar uno despues del otro
 # en el servidor desde ya».
-#   1. arranque alto  (precios al 90 % de la banda)  -> chacon_2026-12/arranque_alto
-#   2. arranque bajo  (precios al 10 % de la banda)  -> chacon_2026-12/arranque_bajo
-#   3. sin recortar agentes                         -> chacon_2026-12/sin_recorte
-#   4. ciclo denso de las tres horas de topados      -> chacon_2026-12/ciclo_topados
+#   1. arranque con el reparto movido (misma suma)   -> chacon_2026-12/arranque_reparto
+#   2. sin recortar agentes                         -> chacon_2026-12/sin_recorte
+#   3. ciclo denso de las tres horas de topados      -> chacon_2026-12/ciclo_topados
+# (18-dic, 11:25: los arranques al 90 y al 10 % de la banda se quitaron antes de
+# correr, porque la dinamica casi conserva la suma de los precios y con otra
+# suma no puede llegar a la forma cerrada; decision del autor «Cambiar 1 y 2».)
 # Guardia: si estado_servidor.sh da MAL, detiene la etapa en curso y no sigue.
 # Uso: tmux new -s tesis; bash reformateo/documento/scripts/chacon_2026-12/lanza_verificaciones.sh
 cd ~/bslopez/sistemabl || exit 2
@@ -41,9 +43,8 @@ etapa(){  # $1 = nombre, $2 = lista, $3 = salida, resto = opciones
   log "termino $nombre (codigo $rc)"; return $rc
 }
 
-etapa "arranque alto" horas_verificacion.json arranque_alto --nivel alto --medicion M-A3-PISO-ARRANQUE-ALTO || { echo verificaciones_salio_1; exit 1; }
-etapa "arranque bajo" horas_verificacion.json arranque_bajo --nivel bajo --medicion M-A3-PISO-ARRANQUE-BAJO || { echo verificaciones_salio_2; exit 2; }
-etapa "sin recorte" horas_sin_recorte.json sin_recorte --sin-recorte --medicion M-A3-PISO-SIN-RECORTE || { echo verificaciones_salio_3; exit 3; }
+etapa "arranque reparto" horas_verificacion.json arranque_reparto --nivel reparto --medicion M-A3-PISO-ARRANQUE-REPARTO || { echo verificaciones_salio_1; exit 1; }
+etapa "sin recorte" horas_sin_recorte.json sin_recorte --sin-recorte --medicion M-A3-PISO-SIN-RECORTE || { echo verificaciones_salio_2; exit 2; }
 
 if mal; then log "plataforma MAL, no se lanza el ciclo"; echo verificaciones_salio_9; exit 9; fi
 log "lanzo el ciclo denso de los topados"

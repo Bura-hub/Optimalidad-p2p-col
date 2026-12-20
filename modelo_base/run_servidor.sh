@@ -87,6 +87,8 @@
 #   REANUDAR=1 MATRIZ_CANON=... bash modelo_base/run_servidor.sh equidad_caja       <- sigue donde quedo
 #   MATRIZ_CANON=<matriz del 19-09> bash modelo_base/run_servidor.sh captura_caja   <- CC (2026-12-14): la captura del reposo dentro de la caja del GSA, los mismos 12 288 puntos de EQ (~30 min con 16)
 #   SECO=1 MATRIZ_CANON=... bash modelo_base/run_servidor.sh captura_caja           <- imprime las ordenes, no toca el disco
+#   MATRIZ_CANON=<matriz del 19-09> bash modelo_base/run_servidor.sh gsa_gini       <- GG (2026-12-20): los indices de Sobol del Gini, la muestra de Saltelli entera del GSA (150 528 evaluaciones, ~6 h con 16, de noche)
+#   SECO=1 MATRIZ_CANON=... bash modelo_base/run_servidor.sh gsa_gini               <- imprime las ordenes, no toca el disco
 #   bash modelo_base/run_servidor.sh dinamica_extrema   <- DX sola: M-A2X, la forma cerrada frente a la dinamica con la bolsa x4 y la tarifa x0,5/0,6 y x2
 #   RETOMA=<k> bash modelo_base/run_servidor.sh dinamica_extrema   <- la noche siguiente, desde la corrida k del plan
 #   bash modelo_base/run_servidor.sh caso_autora        <- CA sola: M-G repetida con el tope que le falto (8 corridas, 4 procesos)
@@ -221,7 +223,7 @@ fi
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."          # raiz del repositorio
 
-ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_r2|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|captura_caja|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
+ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_r2|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|captura_caja|gsa_gini|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
 
 # Ronda de arreglo 1 (2026-09-14): crea un directorio, o dice que lo haria.
 # Misma idea que el modo en seco de corre(), mas abajo, pero para mkdir: con
@@ -628,6 +630,16 @@ if [[ "$CC_DIR" != SALIDAS_SERVIDOR/?* || "$CC_DIR" == *..* || "$CC_DIR" == *" "
   exit 2
 fi
 CC_DIR="${CC_DIR%/}"
+# GG (2026-12-20, encargo D del escalado): donde escribe `gsa_gini` (el Sobol
+# del Gini). Aqui por la misma razon: `recoger` la necesita. DENTRO de
+# SALIDAS_SERVIDOR/.
+GG_DIR="${GINI_SALIDAS:-SALIDAS_SERVIDOR/gsa_gini_2026-12}"
+if [[ "$GG_DIR" != SALIDAS_SERVIDOR/?* || "$GG_DIR" == *..* || "$GG_DIR" == *" "* ]]; then
+  echo "GINI_SALIDAS tiene que ser una carpeta dentro de SALIDAS_SERVIDOR/," \
+       "sin '..' ni espacios: '$GG_DIR'" >&2
+  exit 2
+fi
+GG_DIR="${GG_DIR%/}"
 # La referencia de cada punto de la caja de EQ: el GSA con H1 (CANON §13.10).
 GSA_REF="${GSA_REFERENCIA:-SALIDAS_SERVIDOR/gsa_directo_h1_2026-10-04}"
 
@@ -4130,6 +4142,165 @@ print(" ".join(sorted(palancas)))
     case "$COD_CC" in 0|seco|3|4) ;; *) exit "$COD_CC" ;; esac
     ;;
 
+  gsa_gini)
+    # GG (2026-12-20; encargo D del escalado), actividades 3.3 y 4.1: los
+    # indices de Sobol del Gini del beneficio por institucion, con el MISMO
+    # diseno, muestra y semilla del GSA directo del canon (§13, D73 a D79):
+    # la muestra de Saltelli entera de cada caso (14 x n filas, n = 2 048 en
+    # E0, E2 y E4 y 512 en los otros nueve; semilla 42; CV2 fuera), 150 528
+    # evaluaciones. Las muestras del GSA no guardan el beneficio por mecanismo
+    # e institucion (solo brechas), y el Gini necesita niveles: por eso se
+    # vuelve a evaluar. El evaluador y el motor no cambian: es
+    # `gsa_directo/equidad_caja.py --saltelli-completa` y, al final,
+    # `gsa_directo/gini_sobol.py`, que solo lee.
+    #
+    #   1. la compuerta del punto base (la del GSA, sin cambios) contra
+    #      MATRIZ_CANON, en la carpeta propia; si no esta en verde, para;
+    #   2. la caja: el punto base de cada caso AL PESO contra el canon y contra
+    #      el punto_base.csv del paso 1 (con el control en rojo no corre nada
+    #      mas, codigo 1); CADA evaluacion contra su fila del GSA con H1
+    #      (GSA_REFERENCIA; codigo 1 si diez difieren). Codigo 3: alguna
+    #      evaluacion fallo con su motivo; 4: el tope de sometimiento (hasta
+    #      las 07:00 de Bogota menos 15 min) dejo puntos, y REANUDAR=1 sigue
+    #      donde quedo (las filas ya escritas no se repiten);
+    #   3. los indices (solo si el paso 2 salio con 0): S1, ST y S2 con su
+    #      semiancho en los n anidados y la convergencia con el criterio de
+    #      nivel del GSA; codigo 1 si la muestra no esta completa;
+    #   4. la recogida, solo esta carpeta y sus registros.
+    #
+    # Duracion: con el ritmo medido de EQ (equidad_caja_2026-10-07: 25 413 s
+    # de evaluacion para 12 288 puntos, 28 min de pared con 16 procesos), la
+    # muestra entera suma unos 320 000 s de evaluacion: ~5,6 h ideales con 16
+    # y ~6 h de pared. Cabe en una noche; si no, REANUDAR=1 la siguiente.
+    #
+    # NO se cruza con otras corridas de la tesis: el tope de 16 procesos y de
+    # 16 GB es de todo lo de la tesis junto (CLAUDE.md).
+    if [[ -z "${MTE_ROOT:-}" ]]; then
+      echo "  MTE_ROOT no esta definido. Exportalo antes:"
+      echo "    export MTE_ROOT=\$PWD/MedicionesMTE_v3"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MTE_ROOT="<MTE_ROOT>"
+    fi
+    if [[ -z "${MATRIZ_CANON:-}" ]]; then
+      echo "  MATRIZ_CANON no esta definido: el control del punto base necesita la"
+      echo "  matriz por reposo del canon (la del 19 de septiembre). En el servidor:"
+      echo "    MATRIZ_CANON=$MATRIZ_REPOSO"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MATRIZ_CANON="<MATRIZ_CANON>"
+    fi
+    if [[ ! -d "$MATRIZ_CANON" && "${SECO:-0}" != "1" ]]; then
+      echo "  FALTA $MATRIZ_CANON"
+      exit 2
+    fi
+    if [[ -n "${CASOS:-}" ]]; then
+      for _c in $CASOS; do
+        if [[ " $CASOS_GSA " != *" $_c "* ]]; then
+          echo "  CASOS: '$_c' no es ninguno de los doce casos del Sobol ($CASOS_GSA;"
+          echo "  CV2 queda fuera, como en el GSA)"
+          exit 2
+        fi
+      done
+    fi
+    if [[ ! -d "$GSA_REF" && "${SECO:-0}" != "1" ]]; then
+      echo "  FALTA $GSA_REF (el GSA con H1, la referencia de cada evaluacion)."
+      echo "  GSA_REFERENCIA=<carpeta> la apunta a otro sitio. Sin ella no se corre:"
+      echo "  la comparacion fila a fila es la prueba de que la muestra es la del GSA."
+      exit 2
+    fi
+    _reanuda=()
+    if [[ -f "$GG_DIR/equidad_puntos.csv" ]]; then
+      if [[ "${REANUDAR:-0}" == "1" ]]; then
+        _reanuda=(--reanudar)
+      elif [[ "${SECO:-0}" != "1" ]]; then
+        echo "  $GG_DIR/equidad_puntos.csv ya existe: REANUDAR=1 sigue donde quedo;"
+        echo "  para empezar de cero, otra GINI_SALIDAS."
+        exit 2
+      fi
+    fi
+    solo_de_noche gsa_gini
+    hasta_las_7
+    TOPE_GG="${TOPE_GINI_S:-$(( HASTA_LAS_7 - 900 ))}"
+    if (( TOPE_GG < 600 )); then
+      echo "  El tope de sometimiento sale en $TOPE_GG s: no queda noche. TOPE_GINI_S lo fija."
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      TOPE_GG=600
+    fi
+    TIMEOUT_GNU=0
+    if timeout --version >/dev/null 2>&1; then TIMEOUT_GNU=1; fi
+    crea_dir "$GG_DIR/base"
+    # shellcheck disable=SC2206
+    _casos_gg=(${CASOS:-$CASOS_GSA})
+    echo "=== LOS INDICES DE SOBOL DEL GINI (GG) ==="
+    echo "    MTE_ROOT  = $MTE_ROOT"
+    echo "    canon     = $MATRIZ_CANON"
+    echo "    GSA       = $GSA_REF (GSA_REFERENCIA)"
+    echo "    casos     = ${_casos_gg[*]} (CASOS)"
+    echo "    muestra   = la de Saltelli entera del GSA: 14 x 2 048 en E0, E2 y E4; 14 x 512 en los demas; semilla 42"
+    echo "    procesos  = $PROCS (como mucho $PROCS_MAX)"
+    echo "    sometim.  = $TOPE_GG s (hasta las 07:00 de Bogota menos 15 min; TOPE_GINI_S)"
+    echo "    salidas   = $GG_DIR"
+    echo "    reanuda   = ${_reanuda[*]:-no}"
+    echo
+    echo "--- 1/4 · la compuerta del punto base (trece casos al peso contra el canon)"
+    if [[ -f "$GG_DIR/base/punto_base.csv" && -n "${_reanuda[*]:-}" ]]; then
+      echo "    se usa $GG_DIR/base/punto_base.csv, que ya esta (reanuda)"
+    else
+      PARA_EN_FALLO=1 corre "gsa_gini_punto_base" \
+            gsa_directo/compuerta_punto_base.py --matriz "$MATRIZ_CANON" \
+            --salida "$GG_DIR/base/punto_base.csv" --cache "$GG_DIR/cache" || {
+        cod=$?
+        echo "  La compuerta del punto base NO esta en verde (codigo $cod): se para."
+        exit "$cod"
+      }
+    fi
+    echo
+    echo "--- 2/4 · la caja: el beneficio por institucion en las 14 x n filas"
+    ENVOLTURA=()
+    if [[ "$TIMEOUT_GNU" == "1" ]]; then
+      ENVOLTURA=(timeout --kill-after=300 "$(( TOPE_GG + 1800 ))")
+    fi
+    PARA_EN_FALLO=0 corre "gsa_gini" gsa_directo/equidad_caja.py \
+          --saltelli-completa \
+          --matriz "$MATRIZ_CANON" \
+          --referencia-base "$GG_DIR/base/punto_base.csv" \
+          --referencia-gsa "$GSA_REF" --casos "${_casos_gg[@]}" \
+          --procesos "$PROCS" --tope-total "$TOPE_GG" --salida-dir "$GG_DIR" \
+          --cache "$GG_DIR/cache" ${_reanuda[@]+"${_reanuda[@]}"}
+    ENVOLTURA=()
+    COD_GG="${CODIGO_CORRE}"
+    echo
+    echo "--- 3/4 · los indices de Sobol del Gini (solo lee)"
+    if [[ "$COD_GG" == "0" || "$COD_GG" == "seco" ]]; then
+      PARA_EN_FALLO=0 corre "gsa_gini_indices" gsa_directo/gini_sobol.py \
+            --puntos "$GG_DIR/equidad_puntos.csv" --casos "${_casos_gg[@]}" \
+            --salida-dir "$GG_DIR"
+      COD_GI="${CODIGO_CORRE}"
+    else
+      echo "  la caja salio con $COD_GG: los indices esperan a la muestra completa"
+      COD_GI="no"
+    fi
+    echo
+    echo "--- 4/4 · la recogida"
+    if [[ "${SECO:-0}" == "1" ]]; then
+      echo "  [SECO] bash $0 recoger gsa_gini"
+    else
+      bash "$0" recoger gsa_gini
+    fi
+    echo
+    case "$COD_GG" in
+      0|seco) echo "=== GINI: CAJA TERMINADA (codigo $COD_GG), controles al peso; indices: codigo $COD_GI ===" ;;
+      3) echo "=== GINI: EVALUACIONES FALLIDAS (codigo 3): cada una con su motivo en"
+         echo "    $GG_DIR/resumen.txt; sin indices ===" ;;
+      4) echo "=== GINI INCOMPLETA (codigo 4): la noche siguiente, en tmux:"
+         echo "    REANUDAR=1 MATRIZ_CANON=$MATRIZ_CANON bash $0 gsa_gini ===" ;;
+      1) echo "=== GINI: CONTROL EN ROJO (codigo 1): NINGUNA cifra vale ===" ;;
+      *) echo "=== GINI salio con $COD_GG (124/137: la corto su esperador) ===" ;;
+    esac
+    echo "  Lee $GG_DIR/INFORME_GINI.md; las cifras, en indices_gini.csv."
+    echo "  Nada es canon hasta registrarlo."
+    case "$COD_GG" in 0|seco|3|4) ;; *) exit "$COD_GG" ;; esac
+    ;;
+
   dinamica_extrema)
     # DX (2026-10-07), actividades 1.1 y 4.1: la forma cerrada frente a la
     # dinamica con PRECIOS EXTREMOS (M-A2X). El mismo brazo de M-A2 (V3a,
@@ -4749,6 +4920,19 @@ print(" ".join(sorted(palancas)))
         shopt -u nullglob
         TAR_EXCLUIR+=(--exclude="$CC_DIR/cache")
         ;;
+      gsa_gini)
+        # GG (2026-12-20): sus CSV, el informe, el punto base y los registros;
+        # sin la cache del MTE. SOLO esta carpeta y sus registros.
+        ESPERADOS+=("$GG_DIR/base/punto_base.csv" "$GG_DIR/equidad_puntos.csv"
+                    "$GG_DIR/equidad_resumen.csv" "$GG_DIR/resumen.txt"
+                    "$(ultimo_registro gsa_gini_punto_base)"
+                    "$(ultimo_registro gsa_gini)")
+        QUE=("$GG_DIR")
+        shopt -s nullglob
+        QUE+=("$LOGS"/gsa_gini_*.log)
+        shopt -u nullglob
+        TAR_EXCLUIR+=(--exclude="$GG_DIR/cache")
+        ;;
       equidad_caja|dinamica_extrema|caso_autora|cierre_parciales)
         # EQ, DX y CA (2026-10-07): sus CSV, JSON, veredictos, lecturas y
         # registros; sin la cache del MTE. SOLO sus carpetas y sus registros.
@@ -4788,7 +4972,7 @@ print(" ".join(sorted(palancas)))
         shopt -u nullglob
         ;;
       *)
-        echo "  recoger: corrida desconocida '$DE'; use matriz, oficial, arranque, convergencia, matriz_reposo, matriz_mecanismo, matriz_esquina, matriz_corte, revision_r1_resuelta, barrido_sigma, validacion_reposo, validacion_ampliada, gsa_directo, tarifa_extrema, equidad_caja, captura_caja, dinamica_extrema, caso_autora o cierre_parciales"
+        echo "  recoger: corrida desconocida '$DE'; use matriz, oficial, arranque, convergencia, matriz_reposo, matriz_mecanismo, matriz_esquina, matriz_corte, revision_r1_resuelta, barrido_sigma, validacion_reposo, validacion_ampliada, gsa_directo, tarifa_extrema, equidad_caja, captura_caja, gsa_gini, dinamica_extrema, caso_autora o cierre_parciales"
         exit 2
         ;;
     esac

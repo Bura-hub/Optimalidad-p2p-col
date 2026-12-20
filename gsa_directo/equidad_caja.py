@@ -67,6 +67,16 @@ SALIDAS en `--salida-dir`:
     python -u gsa_directo/equidad_caja.py --dia 2025-05-09 --casos E0 \\
         --n-base 2 --sin-escribir --procesos 2     # humo de un dia
 
+LA SALTELLI COMPLETA (`--saltelli-completa`; GG, 2026-12-20, encargo D del
+escalado): en vez de las filas A y B, TODAS las 14·n filas de la muestra de
+Saltelli de cada caso, con el n del GSA del canon (D77: `comun.n_base_de`,
+2 048 en E0, E2 y E4 y 512 en los demas; `--n-diseno` y `--n-resto` lo bajan
+para un humo). Son las 150 528 evaluaciones del GSA directo (§13), cada una
+contra su fila del GSA con H1; con ellas `gsa_directo/gini_sobol.py` calcula
+los indices de Sobol del Gini. La columna `fila` es «A», «B» o «AB<k>»
+(k = 1..12, la columna de la entrada cambiada, como en SALib). Sin la opcion
+no cambia nada.
+
 Codigos: 0 todo bien; 1 un control en rojo; 2 uso; 3 evaluaciones fallidas
 (con su motivo); 4 incompleta (el tope de sometimiento dejo puntos sin
 correr: `--reanudar` sigue donde quedo).
@@ -168,6 +178,57 @@ def puntos_caja(n_base: int) -> list:
         for fila, i in (("A", b * B), ("B", b * B + B - 1)):
             fuera.append((int(i), fila, b, np.asarray(X[i], dtype=float)))
     return fuera
+
+
+def puntos_saltelli(n_base: int) -> list:
+    """[(idx, fila, bloque, x)] de TODAS las filas de los `n_base` primeros
+    bloques de la muestra del GSA (semilla 42), en el orden de `idx`: «A» la
+    primera de cada bloque, «B» la ultima y «AB1» a «AB12» las del medio."""
+    if n_base < 1:
+        raise ValueError(f"n_base = {n_base}")
+    X = comun.muestra(int(n_base))
+    B = comun.B
+    fuera = []
+    for i in range(int(n_base) * B):
+        k = i % B
+        fila = "A" if k == 0 else "B" if k == B - 1 else f"AB{k}"
+        fuera.append((int(i), fila, i // B, np.asarray(X[i], dtype=float)))
+    return fuera
+
+
+def lee_gsa_numerico(dir_gsa: Path, caso: str, indices) -> dict:
+    """Como `lee_gsa`, pero cada fila como {columna: float} (NaN si vacia),
+    para no tener en memoria 150 528 filas de texto. `compara_gsa` la acepta
+    igual: un NaN no pasa la tolerancia."""
+    import pandas as pd
+    cands = sorted((dir_gsa / caso).glob(f"muestras_{caso}_n*_s42.csv"))
+    if len(cands) != 1:
+        raise FileNotFoundError(f"{dir_gsa / caso}: se esperaba un "
+                                f"muestras_{caso}_n*_s42.csv y hay "
+                                f"{len(cands)}")
+    df = pd.read_csv(cands[0], dtype={"motivo": str})
+    if df["idx"].duplicated().any():
+        raise ValueError(f"{cands[0].name}: idx repetidos")
+    df = df.drop(columns=["motivo"]).set_index("idx").astype(float)
+    quiero = sorted(set(int(i) for i in indices))
+    faltan = [i for i in quiero if i not in df.index]
+    if faltan:
+        raise ValueError(f"{cands[0].name} no trae {len(faltan)} de los "
+                         f"puntos pedidos (el primero, {faltan[0]})")
+    return _FilasGSA(df.loc[quiero])
+
+
+class _FilasGSA:
+    """{idx: fila} perezoso sobre un DataFrame numerico."""
+
+    def __init__(self, df):
+        self.df = df
+
+    def __getitem__(self, idx):
+        return self.df.loc[int(idx)].to_dict()
+
+    def __len__(self):
+        return len(self.df)
 
 
 def beneficios(cr, nuevos) -> dict:
@@ -509,6 +570,13 @@ def ejecuta(argv=None) -> int:
                          "su fila del CSV de muestras")
     ap.add_argument("--casos", nargs="+", default=list(comun.CASOS_SOBOL))
     ap.add_argument("--n-base", type=int, default=N_BASE)
+    ap.add_argument("--saltelli-completa", action="store_true",
+                    help="todas las 14 n filas de la muestra con el n del GSA "
+                         "del canon por caso (GG), no solo las A y B")
+    ap.add_argument("--n-diseno", type=int, default=comun.N_BASE_DISENO,
+                    help="con --saltelli-completa: n de E0, E2 y E4")
+    ap.add_argument("--n-resto", type=int, default=comun.N_BASE_RESTO,
+                    help="con --saltelli-completa: n de los demas casos")
     ap.add_argument("--max-puntos", type=int, default=0,
                     help="solo los primeros K puntos por caso (humo)")
     ap.add_argument("--procesos", type=int, default=4)
@@ -574,9 +642,20 @@ def ejecuta(argv=None) -> int:
             print(f"  {args.referencia_base} no trae {faltan}")
             return 2
 
-    puntos = puntos_caja(args.n_base)
+    if args.saltelli_completa:
+        if not (comun.es_potencia_de_dos(args.n_diseno)
+                and comun.es_potencia_de_dos(args.n_resto)):
+            print("  --n-diseno y --n-resto tienen que ser potencias de dos")
+            return 2
+        puntos_de = {c: puntos_saltelli(comun.n_base_de(c, args.n_diseno,
+                                                        args.n_resto))
+                     for c in args.casos}
+    else:
+        p_ = puntos_caja(args.n_base)
+        puntos_de = {c: p_ for c in args.casos}
     if args.max_puntos:
-        puntos = puntos[:args.max_puntos]
+        puntos_de = {c: p[:args.max_puntos] for c, p in puntos_de.items()}
+    puntos = puntos_de[args.casos[0]]
     gsa = {}
     if args.referencia_gsa:
         dg = Path(args.referencia_gsa)
@@ -584,7 +663,9 @@ def ejecuta(argv=None) -> int:
             dg = comun.RAIZ / dg
         for c in args.casos:
             try:
-                gsa[c] = lee_gsa(dg, c, [p[0] for p in puntos])
+                lector = (lee_gsa_numerico if args.saltelli_completa
+                          else lee_gsa)
+                gsa[c] = lector(dg, c, [p[0] for p in puntos_de[c]])
             except (OSError, ValueError) as exc:
                 print(f"  REFERENCIA DEL GSA ILEGIBLE en {c}: {exc}")
                 return 2
@@ -600,7 +681,7 @@ def ejecuta(argv=None) -> int:
                   f"donde quedo, u otra --salida-dir")
             return 2
         hechos = {(f["caso"], int(f["idx"])) for f in previas
-                  if f["fila"] in ("A", "B")}
+                  if f["fila"] != "base"}
 
     from gsa_directo import evaluador
     cache = (Path(args.cache) if args.cache else
@@ -609,10 +690,15 @@ def ejecuta(argv=None) -> int:
     print("LA EQUIDAD DENTRO DE LA CAJA DEL GSA (EQ)")
     print("=" * 70)
     print(f"  casos    {' '.join(args.casos)}")
-    print(f"  puntos   {len(puntos)} por caso: filas A y B de los "
-          f"{args.n_base} primeros bloques de la muestra del GSA (semilla "
-          f"{comun.SEMILLA})" + (f", recortados a {args.max_puntos}"
-                                 if args.max_puntos else ""))
+    if args.saltelli_completa:
+        print(f"  puntos   la muestra de Saltelli entera: " + ", ".join(
+            f"{c} {len(puntos_de[c])}" for c in args.casos)
+              + f" ({sum(len(p) for p in puntos_de.values())} en total)")
+    else:
+        print(f"  puntos   {len(puntos)} por caso: filas A y B de los "
+              f"{args.n_base} primeros bloques de la muestra del GSA (semilla "
+              f"{comun.SEMILLA})" + (f", recortados a {args.max_puntos}"
+                                     if args.max_puntos else ""))
     print(f"  control  punto base contra "
           + ("NADA (humo de un dia)" if args.dia else
              f"{matriz}" + (f" y {args.referencia_base}" if ref else ""))
@@ -741,7 +827,7 @@ def ejecuta(argv=None) -> int:
             escribe(fb)
         # ── 2. la caja ───────────────────────────────────────────────────
         tareas = [(c, i, fila, b, x) for c in args.casos
-                  for (i, fila, b, x) in puntos if (c, i) not in hechos]
+                  for (i, fila, b, x) in puntos_de[c] if (c, i) not in hechos]
         print(f"  {len(tareas)} puntos por evaluar", flush=True)
         t_caja = time.time()
         _som, cortado = corre_pool(ex, tareas, al_punto, args.procesos,
@@ -783,7 +869,7 @@ def ejecuta(argv=None) -> int:
     print("EQUIDAD EN LA CAJA TERMINADA: control "
           + ("sin comprobar (humo de un dia)" if args.dia
              else "del punto base AL PESO")
-          + (f"; los {sum(r['gsa_comprobados'] for r in resumenes)} puntos "
+          + (f"; los {sum(1 for f in todas if f['fila'] != 'base' and f.get('gsa_dif_max', '') != '')} puntos "
              f"iguales a los del GSA" if gsa else ""))
     return 0
 

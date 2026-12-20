@@ -68,7 +68,7 @@ from .reposo_mercado import (DESPACHOS_VENDEDORES, MODOS_PRESUPUESTO,
                              MU_CUANTAL, REGLAS_PRECIO, TOL_COBERTURA_REL,
                              captura as captura_reposo,
                              cotas_optimalidad, resuelve_reposo,
-                             valida_mu_cuantal)
+                             valida_condiciones_estado, valida_mu_cuantal)
 
 # CAL-48 y D48: las tres vias del mercado. Un nombre mal escrito caia antes en
 # la alternada sin avisar, porque el trabajador solo preguntaba por
@@ -558,6 +558,11 @@ class SolverParams:
     # la mu de D49; 0.0 apaga la rama y publica la forma cerrada en todas las
     # horas, al bit la de antes de D71. Solo actua con `metodo="reposo"`.
     mu_cuantal: float = MU_CUANTAL
+    # R2 (20-dic-2026): las condiciones de estado del paso 4b de la forma
+    # cerrada. "simplificadas" (defecto) es la del canon, al bit; "exactas"
+    # compara kappa_i·q_i (`core/reposo_mercado.py`, docstring, «R2»). Solo
+    # actua con `metodo="reposo"`.
+    condiciones_estado: str = "simplificadas"
 
     def __post_init__(self):
         # D48: la via se valida al construir. Antes un nombre desconocido
@@ -574,6 +579,8 @@ class SolverParams:
                          self.costo_vendedor, self.piso_juego)
         # D71: y la mu de la rama cuantal, con la misma regla que mu_entropia.
         valida_mu_cuantal(self.mu_cuantal)
+        # R2: y las condiciones de estado.
+        valida_condiciones_estado(self.condiciones_estado)
         # D36: un presupuesto que no es un entero positivo no se corrige en
         # silencio. Se rechaza al construir, antes de someter ninguna hora:
         # dentro del trabajador se convertiria en una excepcion por hora.
@@ -867,6 +874,13 @@ def _opcion_cuantal(sv) -> tuple:
     (MU_CUANTAL, 1.0), como el de `_opciones_reposo`: la rama es la de
     produccion y solo actua con `metodo="reposo"`."""
     return (getattr(sv, "mu_cuantal", MU_CUANTAL),)
+
+
+def _opcion_condiciones(sv) -> tuple:
+    """R2 (20-dic-2026): las condiciones de estado del reposo, el campo 42 de
+    la tupla del trabajador. El respaldo del `getattr` es el defecto de
+    `SolverParams`, "simplificadas", el del canon."""
+    return (getattr(sv, "condiciones_estado", "simplificadas"),)
 
 
 # D48: los campos del reposo, en el orden de `HourlyResult`. La recursion de la
@@ -1535,6 +1549,11 @@ def _run_hour_worker(args):
     # encendida, y por las otras vias exactamente igual que antes de D71.
     if len(args) == 40:
         args = args + (MU_CUANTAL,)
+    # R2 (20-dic-2026): las condiciones de estado del reposo. El shim rellena
+    # con el defecto, "simplificadas": una tupla de 41 campos resuelve
+    # exactamente igual que antes de R2.
+    if len(args) == 41:
+        args = args + ("simplificadas",)
 
     (k, G_klim_k, D_k, G_raw_k, seller_ids, buyer_ids,
      a_all, b_all, lam_all, theta_all, etha_all,
@@ -1545,7 +1564,7 @@ def _run_hour_worker(args):
      criterio_aco, tol_reparto_aco,
      modo_pres, sigma_nivel, regla_precio, despacho_vend,
      mu_entropia, nivel_aco, costo_vend_aco, piso_juego_aco,
-     mu_cuantal) = args
+     mu_cuantal, condiciones_estado) = args
     # D48: la via y las opciones del reposo, en todas las horas y antes de
     # mirar si hay mercado, como el arranque y el criterio de abajo. D64: el
     # alias "merito" pasa a "costo" antes de validar.
@@ -1557,6 +1576,8 @@ def _run_hour_worker(args):
     _valida_dinamica(mu_entropia, nivel_aco, costo_vend_aco, piso_juego_aco)
     # D71: y la mu de la rama cuantal, igual.
     valida_mu_cuantal(mu_cuantal)
+    # R2: y las condiciones de estado, igual.
+    valida_condiciones_estado(condiciones_estado)
     # H-85 / D45: una regla desconocida falla en voz alta en todas las horas,
     # tambien en las que no tienen mercado, y no como excepcion del acoplado
     # por hora (C-190). `SolverParams` ya la valida; esto cubre la tupla
@@ -1730,7 +1751,9 @@ def _run_hour_worker(args):
                 regla_precio=regla_precio,
                 despacho_vendedores=despacho_vend,
                 # D71: la rama cuantal de las horas fragiles.
-                mu_cuantal=mu_cuantal)
+                mu_cuantal=mu_cuantal,
+                # R2: las condiciones de estado del paso 4b.
+                condiciones_estado=condiciones_estado)
         except ValueError as e:
             # Fallar en voz alta sin tumbar la corrida, como C-190: el nucleo
             # lanza ValueError cuando se rompe una identidad de la hora
@@ -1896,7 +1919,9 @@ def _run_hour_worker(args):
                  # `pi_gb_j` de esta misma tupla (`piso_v[quedan]`).
                  costo_vend_aco, piso_juego_aco,
                  # D71: y la misma mu de la rama cuantal.
-                 mu_cuantal))
+                 mu_cuantal,
+                 # R2: y las mismas condiciones de estado.
+                 condiciones_estado))
             # D47: las dos resoluciones las pago esta hora, de modo que su
             # costo es la suma. Se acumula antes de mirar si el conjunto
             # reducido dio mercado, porque lo que gasto lo gasto igual.
@@ -2191,7 +2216,10 @@ class EMSP2P:
                          *_opciones_dinamica(sv),
                          # D71: la rama cuantal del reposo; inerte en las
                          # otras vias.
-                         *_opcion_cuantal(sv)))
+                         *_opcion_cuantal(sv),
+                         # R2: las condiciones de estado; inertes en las
+                         # otras vias.
+                         *_opcion_condiciones(sv)))
 
         # ── Ejecutar con barra de progreso ────────────────────────────
         rmap = {}
@@ -2500,4 +2528,6 @@ class EMSP2P:
                                   # D49 / D50: la dinamica regularizada.
                                   *_opciones_dinamica(sv),
                                   # D71: la rama cuantal del reposo.
-                                  *_opcion_cuantal(sv)))
+                                  *_opcion_cuantal(sv),
+                                  # R2: las condiciones de estado.
+                                  *_opcion_condiciones(sv)))

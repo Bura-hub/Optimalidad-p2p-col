@@ -41,6 +41,9 @@
 #   bash modelo_base/run_servidor.sh matriz_reposo      <- las 13 corridas por reposo, cada una con su compuerta de salida
 #   DESDE=P1 bash modelo_base/run_servidor.sh matriz_reposo   <- retoma desde ese caso
 #   bash modelo_base/run_servidor.sh barrido_sigma      <- las 13 con sigma 0, 0,5 y 1 (despues de matriz_reposo)
+#   --- R2 (2026-12-20): las condiciones exactas de estado del paso 4b ---
+#   MATRIZ_CANON=SALIDAS_SERVIDOR/matriz_reposo bash modelo_base/run_servidor.sh matriz_r2   <- los 13 casos con R2 (y su control con R2 apagada) en SALIDAS_SERVIDOR/r2_2026-12, comparados con el canon; retoma sola si se corta
+#   SECO=1 MATRIZ_CANON=SALIDAS_SERVIDOR/matriz_reposo bash modelo_base/run_servidor.sh matriz_r2   <- imprime las ordenes, no toca el disco
 #   SIGMAS="0.5 1" DESDE=P1 bash modelo_base/run_servidor.sh barrido_sigma   <- retoma
 #
 #   --- el piso de H1 y H2 (2026-10-05): la matriz con el nucleo P2P de H2 --
@@ -218,7 +221,7 @@ fi
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."          # raiz del repositorio
 
-ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|captura_caja|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
+ACCION="${1:?falta la accion: entorno|compuertas|caso|competencia|eficiencia|todo|techo|escenario|pesovirtual|tanda|tramo|piso|decision|canonica|oficial|humo_linux|sonda79|matriz|arranque|convergencia|matriz_reposo|matriz_r2|matriz_mecanismo|matriz_esquina|matriz_corte|revision_r1_resuelta|barrido_sigma|validacion_reposo|validacion_ampliada|gsa_directo|tarifa_extrema|equidad_caja|captura_caja|dinamica_extrema|caso_autora|cierre_parciales|reparto|juntar|recoger}"
 
 # Ronda de arreglo 1 (2026-09-14): crea un directorio, o dice que lo haria.
 # Misma idea que el modo en seco de corre(), mas abajo, pero para mkdir: con
@@ -1989,6 +1992,184 @@ print(" ".join(sorted(palancas)))
     echo "  cada matriz_reposo_compuerta_<caso>_<fecha>.log el resumen por regimen"
     echo "  y las identidades cero_retiros y prima_descompuesta,"
     echo "  y en matriz_reposo_compara_<fecha>.log los cambios de signo (M-F)."
+    ;;
+
+  matriz_r2)
+    # R2 (2026-12-20; decision del autor «R2 al codigo y medir»), actividad
+    # 1.1: los trece casos de la matriz por reposo con las condiciones EXACTAS
+    # de estado del paso 4b (`--condiciones-estado exactas`; docstring de
+    # core/reposo_mercado.py, «R2»), comparados con la matriz canonica del 19
+    # de septiembre hora a hora. Es `matriz_reposo` con estos cambios:
+    #
+    #   - escribe en SALIDAS_SERVIDOR/r2_2026-12/<caso> (R2_SALIDAS la cambia,
+    #     pero siempre a SALIDAS_SERVIDOR/r2_*, nunca a la matriz del canon);
+    #   - con CONTROL=1 (defecto) corre ANTES cada caso con R2 apagada (las
+    #     mismas opciones, el codigo de hoy) en r2_2026-12/control/<caso>: si
+    #     el control no es al bit el canon, la diferencia de R2 frente al canon
+    #     mezclaria R2 con otros cambios del codigo o de los datos, y la
+    #     comparacion del control lo dice (CONTROL=0 lo salta);
+    #   - cada corrida lleva su compuerta de salida (las identidades del
+    #     reposo); al pasarla se escribe <carpeta>/HECHO. RETOMA SOLA: una
+    #     corrida con HECHO se salta, y una sin HECHO cuya carpeta existe (una
+    #     corrida cortada) se aparta a <carpeta>.cortado_<fecha> y se repite
+    #     entera (el almacen numera sus partes desde cero y no se completa);
+    #   - sin liquidacion, equidad ni figuras: no hacen falta para medir R2;
+    #   - al final, `compara_r2.py` (hora a hora: estado, energia, precios,
+    #     pagos y beneficio P2P) de R2 y del control frente al canon, y
+    #     `compara_matriz_reposo.py --por-hora` de R2 frente al canon (las
+    #     brechas P2P - C1 a C4 de la comunidad y de cada institucion, con el
+    #     cambio de signo), y el tar de la carpeta y sus registros.
+    #
+    # La contencion (systemd-run con MemoryMax=16G y MemorySwapMax=0, taskset
+    # de la mitad alta, nice 19, ionice ociosa) y el tope de PROCS (16) los
+    # pone la cabecera de este guion; las corridas van con `python -u`
+    # (corre()). Una corrida por reposo de un caso tarda del orden de un minuto
+    # (matriz del 19-09: 17:20 a 17:34 los trece con sus compuertas).
+    set -e
+    export PARA_EN_FALLO=1
+    if [[ -z "${MTE_ROOT:-}" ]]; then
+      echo "  MTE_ROOT no esta definido. Exportalo antes:"
+      echo "    export MTE_ROOT=\$PWD/MedicionesMTE_v3"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MTE_ROOT="<MTE_ROOT>"
+    fi
+    if [[ -z "${MATRIZ_CANON:-}" ]]; then
+      echo "  MATRIZ_CANON no esta definido: la comparacion necesita la matriz"
+      echo "  por reposo del canon (la del 19 de septiembre). En el servidor:"
+      echo "    MATRIZ_CANON=$MATRIZ_REPOSO"
+      if [[ "${SECO:-0}" != "1" ]]; then exit 2; fi
+      MATRIZ_CANON="<MATRIZ_CANON>"
+    fi
+    R2_DIR="${R2_SALIDAS:-SALIDAS_SERVIDOR/r2_2026-12}"
+    if [[ "$R2_DIR" == "$MATRIZ_CANON" || "$R2_DIR" != SALIDAS_SERVIDOR/r2_?* ]]; then
+      echo "  R2_SALIDAS='$R2_DIR': tiene que ser SALIDAS_SERVIDOR/r2_* y no la"
+      echo "  matriz del canon"
+      exit 2
+    fi
+    if [[ "${SECO:-0}" != "1" ]]; then
+      for par in "${CASOS_MATRIZ[@]}"; do
+        if [[ ! -d "$MATRIZ_CANON/${par%%:*}/almacen/m1" ]]; then
+          echo "  FALTA el almacen del canon: $MATRIZ_CANON/${par%%:*}/almacen/m1"
+          exit 2
+        fi
+      done
+    fi
+
+    # Escribe el fichero HECHO de una corrida, o dice que lo haria (SECO).
+    marca_hecho() {
+      if [[ "${SECO:-0}" == "1" ]]; then
+        printf '  [SECO] commit %s > %q\n' "$PROC_HEAD" "$1/HECHO"
+        return 0
+      fi
+      echo "commit $PROC_HEAD; $(date '+%Y-%m-%d %H:%M:%S %z')" > "$1/HECHO"
+    }
+    # Aparta la carpeta de una corrida cortada, o dice que lo haria (SECO).
+    aparta() {
+      local destino
+      destino="$1.cortado_$(marca)"
+      if [[ "${SECO:-0}" == "1" ]]; then
+        printf '  [SECO] mv %q %q\n' "$1" "$destino"
+        return 0
+      fi
+      mv "$1" "$destino"
+      echo "  corrida cortada apartada en $destino"
+    }
+    # Una corrida de un caso con su compuerta de salida; se salta si ya esta.
+    corre_r2() {
+      local etiqueta="$1" caso="$2" dir="$3" cond="$4" extra="$5"
+      local alm="$dir/almacen"
+      if [[ -f "$dir/HECHO" ]]; then
+        echo "  ... $etiqueta ya esta ($dir/HECHO): se salta"
+        return 0
+      fi
+      if [[ -d "$dir" ]]; then
+        aparta "$dir"
+      fi
+      crea_dir "$alm"
+      echo
+      echo "  --- $etiqueta  ->  $dir"
+      corre "$etiqueta" main_simulation.py \
+            --data real --full --include-c5 --no-regulado \
+            --metodo reposo --modo-presupuesto sigma \
+            --regla-precio uniforme --despacho-vendedores piso \
+            --condiciones-estado "$cond" \
+            --analisis-ligero --almacen "$alm" \
+            ${extra:+$extra} --out-dir "$dir" || {
+        cod=$?
+        echo
+        echo "  $etiqueta salio con codigo $cod (3: alguna hora con excepcion"
+        echo "  del reposo, C-190, o un retiro, D67). Mira su registro en $LOGS."
+        echo "  Se retoma con la misma orden: las corridas con HECHO se saltan."
+        exit "$cod"
+      }
+      corre "${etiqueta}_compuerta" \
+            "$SONDA/compuertas_matriz_reposo.py" "$alm" \
+            --cobertura m1 --caso "$caso" || {
+        cod=$?
+        echo
+        echo "  La compuerta de salida de $etiqueta no paso (codigo $cod)."
+        echo "  La lista de fallos va al final de su registro en $LOGS."
+        exit "$cod"
+      }
+      marca_hecho "$dir"
+    }
+
+    echo "=== R2 · las condiciones exactas de estado en los trece casos ==="
+    echo "    MTE_ROOT     = $MTE_ROOT"
+    echo "    procesos     = $PROCS"
+    echo "    salidas      = $R2_DIR"
+    echo "    canon        = $MATRIZ_CANON   (no se toca)"
+    echo "    control      = ${CONTROL:-1}"
+    echo
+
+    echo "--- 1/4 · compuertas"
+    bash "$0" compuertas
+
+    echo
+    echo "--- 2/4 · los trece casos (control con R2 apagada y R2)"
+    for par in "${CASOS_MATRIZ[@]}"; do
+      CASO="${par%%:*}"; EXTRA="${par#*:}"
+      if [[ "${CONTROL:-1}" == "1" ]]; then
+        corre_r2 "r2_control_${CASO}" "$CASO" "$R2_DIR/control/$CASO" \
+                 simplificadas "$EXTRA"
+      fi
+      corre_r2 "r2_${CASO}" "$CASO" "$R2_DIR/$CASO" exactas "$EXTRA"
+    done
+
+    echo
+    echo "--- 3/4 · la comparacion con el canon"
+    CODIGOS=()
+    PARA_EN_FALLO=0 corre "r2_compara" "$SONDA/compara_r2.py" \
+          --canon "$MATRIZ_CANON" --r2 "$R2_DIR" \
+          --salida "$R2_DIR/compara"
+    CODIGOS+=("compara_r2=${CODIGO_CORRE}")
+    if [[ "${CONTROL:-1}" == "1" ]]; then
+      PARA_EN_FALLO=0 corre "r2_compara_control" "$SONDA/compara_r2.py" \
+            --canon "$MATRIZ_CANON" --r2 "$R2_DIR/control" \
+            --salida "$R2_DIR/compara_control"
+      CODIGOS+=("compara_control=${CODIGO_CORRE}")
+    fi
+    PARA_EN_FALLO=0 corre "r2_brechas" "$SONDA/compara_matriz_reposo.py" \
+          --vieja "$MATRIZ_CANON" --nueva "$R2_DIR" --cobertura m1 \
+          --por-hora --salida "$R2_DIR/compara_matriz_r2.csv" \
+          --casos $(for par in "${CASOS_MATRIZ[@]}"; do printf '%s ' "${par%%:*}"; done)
+    CODIGOS+=("brechas=${CODIGO_CORRE}")
+
+    echo
+    echo "--- 4/4 · la recogida"
+    DEST="modelo_base/r2_2026-12_$(marca).tar.gz"
+    if [[ "${SECO:-0}" == "1" ]]; then
+      printf '  [SECO] tar czf %q %q %q\n' "$DEST" "$R2_DIR" "$LOGS/r2_*.log"
+    else
+      tar czf "$DEST" "$R2_DIR" $(ls "$LOGS"/r2_*.log 2>/dev/null)
+      echo "  recogida: $DEST"
+    fi
+    echo
+    echo "=== R2 COMPLETA ==="
+    echo "  codigos de la comparacion: ${CODIGOS[*]}"
+    echo "  Mira $R2_DIR/compara/r2_resumen.csv (por caso) y r2_horas.csv (las"
+    echo "  horas que cambian), en compara_control que el control no cambie"
+    echo "  ninguna hora frente al canon, y las brechas en compara_matriz_r2.csv."
     ;;
 
   matriz_mecanismo)

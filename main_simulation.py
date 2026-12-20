@@ -209,10 +209,16 @@ def linea_inicio_reposo(solver) -> str:
     else:
         cuantal = ("rama cuantal apagada (mu = 0): la forma cerrada en todas "
                    "las horas (D71)")
+    # R2 (20-dic-2026): solo se anuncia encendida, para que la linea del
+    # defecto siga siendo la de antes.
+    r2 = ""
+    if getattr(solver, "condiciones_estado", "simplificadas") == "exactas":
+        r2 = ("; condiciones de estado EXACTAS (R2): los compradores se "
+              "comparan por kappa_i·q_i en la rama «sobra demanda»")
     return (f"Mercado por reposo en forma cerrada: presupuesto "
             f"{solver.modo_presupuesto}, sigma {sigma}, liquidacion "
             f"{solver.regla_precio}, despacho {solver.despacho_vendedores}; "
-            f"{cuantal}")
+            f"{cuantal}{r2}")
 
 
 def linea_dinamica_regularizada(solver):
@@ -648,6 +654,10 @@ def main(use_real_data=False, full_horizon=False, run_analysis=False,
          # D71: la mu de la rama cuantal del reposo en las horas fragiles;
          # 0.0 la apaga. Solo actua con metodo="reposo".
          mu_cuantal: float = 1.0,
+         # R2 (20-dic-2026): las condiciones de estado del paso 4b;
+         # "simplificadas" (defecto) es la del canon. Solo actua con
+         # metodo="reposo".
+         condiciones_estado: str = "simplificadas",
          almacen: str = None,
          procesos: int = None,
          plazo_hora: float = 15.0,
@@ -1175,6 +1185,9 @@ def main(use_real_data=False, full_horizon=False, run_analysis=False,
                           # D71: la rama cuantal del reposo; inerte en las
                           # otras vias. `SolverParams` la valida.
                           mu_cuantal=mu_cuantal,
+                          # R2: las condiciones de estado del reposo; inertes
+                          # en las otras vias. `SolverParams` las valida.
+                          condiciones_estado=condiciones_estado,
                           buyer_competition=buyer_competition,   # CAL-49
                           # C-161: con almacen, cada hora conserva su
                           # trayectoria con multiplicadores en vez de tirarla.
@@ -3236,6 +3249,16 @@ if __name__ == "__main__":
                          "(D68).")
     # D71: la rama cuantal. None como centinela, para avisar solo si se pidio
     # sin la via por reposo.
+    # R2 (20-dic-2026): las condiciones de estado. None como centinela, para
+    # avisar solo si se pidio sin la via por reposo.
+    ap.add_argument("--condiciones-estado", dest="condiciones_estado",
+                    choices=("simplificadas", "exactas"), default=None,
+                    help="R2: las condiciones de estado del paso 4b de la "
+                         "forma cerrada. «simplificadas» (defecto, la del "
+                         "canon) compara lo que recibe cada comprador; "
+                         "«exactas» lo compara pesado por kappa_i = "
+                         "piso/(pi_i + 1) + 0,1, en la rama «sobra demanda» "
+                         "fuera de la rama cuantal. Solo con --metodo reposo.")
     ap.add_argument("--mu-cuantal", dest="mu_cuantal", type=float,
                     default=None, metavar="MU",
                     help="D71: la temperatura (COP/kWh) del reparto cuantal "
@@ -3468,6 +3491,12 @@ if __name__ == "__main__":
               f"cerrada")
     if args.mu_cuantal is None:
         args.mu_cuantal = 1.0
+    if args.condiciones_estado is not None and args.metodo != "reposo":
+        print(f"    [R2] AVISO: --condiciones-estado no tiene efecto sin "
+              f"--metodo reposo: la via {args.metodo} no pasa por el reposo "
+              f"en forma cerrada")
+    if args.condiciones_estado is None:
+        args.condiciones_estado = "simplificadas"
     if args.modo_presupuesto is None:
         args.modo_presupuesto = "sigma"
     if args.regla_precio is None:
@@ -3660,6 +3689,8 @@ if __name__ == "__main__":
              piso_juego=args.piso_juego,
              # D71: la rama cuantal del reposo.
              mu_cuantal=args.mu_cuantal,
+             # R2: las condiciones de estado del reposo.
+             condiciones_estado=args.condiciones_estado,
              almacen=args.almacen,
              procesos=_procesos_pedidos(args),
              plazo_hora=args.plazo_hora,
@@ -3700,6 +3731,8 @@ if __name__ == "__main__":
              piso_juego=args.piso_juego,
              # D71: la rama cuantal del reposo.
              mu_cuantal=args.mu_cuantal,
+             # R2: las condiciones de estado del reposo.
+             condiciones_estado=args.condiciones_estado,
              almacen=args.almacen,
              procesos=_procesos_pedidos(args),
              plazo_hora=args.plazo_hora,

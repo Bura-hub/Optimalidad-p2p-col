@@ -82,6 +82,26 @@ Tres decisiones de esta implementacion, a la vista en `n_soluciones`:
     promedios de la dinamica de `valida_reposo_E0.log` (horas 540, 2317, 3062
     y 3086).
 
+R2, las condiciones EXACTAS de estado (20-dic-2026, decision del autor «R2 al
+codigo y medir»; opcion `condiciones_estado="exactas"` de `resuelve_reposo`,
+APAGADA por defecto). Las condiciones de arriba (iii)-(iv) comparan lo que
+recibe cada comprador, q_i; son las SIMPLIFICADAS. Las exactas (apendice A.2
+del documento de la forma cerrada, «Condiciones simplificadas y exactas»)
+comparan kappa_i·q_i, con kappa_i = piso/(pi_i + 1) + beta y beta = 0,1 (el
+`etha` del arnes, BETA_EXACTAS): T con kappa·q <= el de N y F con kappa·q >= el
+de N; (iii) no cambia, porque en N el precio es comun y kappa tambien. Solo
+cambia la rama «sobra demanda» (vendedores cortos) con dos o mas compradores
+en el juego y FUERA DE LA RAMA CUANTAL: la hora es fragil o no segun el reposo
+con las condiciones simplificadas (como en el prototipo, que aplica R2 sobre
+la forma cerrada de produccion), y si es fragil se publica la rama cuantal de
+siempre. La eleccion entre estados (`_elige_paso3`) y la regla de saturacion
+(`_regla_saturacion`) son las mismas. Prototipo y medicion en
+Documentos/Tesis_entrega/revision_2026-12-14/forma_cerrada/
+(`regla_corregida.py`, R2; `prueba_reglas.py`; `nota_controlador.md`). Con el
+defecto, "simplificadas", la salida es al bit la de antes
+(tests/test_reposo_r2.py). La hora de I1 del 2025-06-20 12:00 queda como limite
+declarado: R2 no se ajusta para ella.
+
 Unidades: energia en (kWh), precios y costos en (COP/kWh), ingresos y
 excedentes en (COP).
 
@@ -110,6 +130,15 @@ DESPACHOS_VENDEDORES = ("piso", "costo", "llenado")
 REGIMENES = ("interiores", "topados", "excluidos", "mixto", "suma_no_cabe",
              "compradores_cortos", "un_comprador", "sin_mercado",
              "sin_ganancia", "cuantal")
+# R2 (20-dic-2026): las condiciones de estado del paso 4b. "simplificadas"
+# (defecto, la forma cerrada del canon) compara q_i; "exactas" compara
+# kappa_i·q_i con kappa_i = piso/(pi_i + 1) + BETA_EXACTAS (docstring del
+# modulo, «R2»).
+CONDICIONES_ESTADO = ("simplificadas", "exactas")
+# beta de kappa: el `etha` del arnes de la dinamica (etha_i = 0,1 con
+# competencia agregada; reformateo/documento/scripts/sonda/consenso/arnes.py,
+# construye()), el mismo BETA del prototipo `regla_corregida.py`.
+BETA_EXACTAS = 0.1
 # D71 (2026-09-19): la temperatura de la respuesta cuantal de las horas
 # fragiles, mu (COP/kWh). Es la de D49, la exploracion entropica con que se
 # midio y se valido la dinamica regularizada (M-A a M-G); no se deriva del
@@ -285,6 +314,8 @@ class ReposoHora:
                       mercado y con `mu_cuantal = 0`
     mu_cuantal        D71: la mu usada (COP/kWh); MU_CUANTAL (1.0) por
                       defecto, 0.0 con la rama apagada
+    condiciones_estado  R2: "simplificadas" (defecto) o "exactas", las
+                      condiciones de estado con que se resolvio la hora
     """
     P: np.ndarray
     q: np.ndarray
@@ -316,6 +347,7 @@ class ReposoHora:
     regimen_cerrado: str
     apartamiento: float
     mu_cuantal: float
+    condiciones_estado: str = "simplificadas"
 
 
 @dataclass(frozen=True)
@@ -643,10 +675,46 @@ def _regla_saturacion(q_orden: np.ndarray, techo: np.ndarray, piso: float,
                      f"aptitud")
 
 
+def _kappa(z: np.ndarray, piso: float) -> np.ndarray:
+    """R2: el peso de cada kWh en la aptitud de precios del comprador,
+    kappa_i = piso/(pi_i + 1) + BETA_EXACTAS (apendice A.2; `kappa` del
+    prototipo `regla_corregida.py`)."""
+    return piso / (np.asarray(z, dtype=float) + 1.0) + BETA_EXACTAS
+
+
+def valida_condiciones_estado(condiciones_estado) -> str:
+    """R2: "simplificadas" (defecto, la forma cerrada del canon) o "exactas".
+    Cualquier otro valor, tambien un texto parecido, un booleano o None, se
+    rechaza en voz alta. Devuelve el texto."""
+    if not isinstance(condiciones_estado, str) or \
+            condiciones_estado not in CONDICIONES_ESTADO:
+        raise ValueError(f"condiciones_estado={condiciones_estado!r}; use uno "
+                         f"de {CONDICIONES_ESTADO} (R2: «exactas» compara "
+                         f"kappa_i·q_i; «simplificadas», el defecto, q_i)")
+    return condiciones_estado
+
+
+def _regimen_paso3(T: np.ndarray, qa: np.ndarray, tol_q: float) -> str:
+    """El rotulo de un estado del paso 3 por lo que reciben los de su techo."""
+    reciben = bool(np.any(qa[T] > tol_q)) if T.size else False
+    sin_nada = bool(np.any(qa[T] <= tol_q)) if T.size else False
+    if not T.size:
+        return "interiores"
+    if reciben and sin_nada:
+        return "mixto"
+    if reciben:
+        return "topados"
+    return "excluidos"
+
+
 def _estados_reposo(E: float, d: np.ndarray, techo: np.ndarray, piso: float,
                     S: float, *, q_fijo: Optional[np.ndarray],
-                    sirve=_sirve) -> list:
+                    sirve=_sirve, exactas: bool = False) -> list:
     """Enumera los estados (T, N, F) que son reposo (docstring del modulo).
+
+    `exactas` (R2): con True, (iv) compara kappa_i·q_i (`_kappa`) en vez de
+    q_i, con la tolerancia tol_q·max(kappa), como `estados_exactos` del
+    prototipo; (iii) no cambia. Con False (defecto) el codigo es el de antes.
 
     `q_fijo`: lo que recibe cada comprador si no depende de los precios
     (compradores cortos); si es None, sale de `sirve(E, d, precios)`: por
@@ -682,11 +750,20 @@ def _estados_reposo(E: float, d: np.ndarray, techo: np.ndarray, piso: float,
         qN = q[N]
         if float(qN.max() - qN.min()) > tol_q:
             continue
-        nivel = float(qN.min())
-        if T.size and np.any(q[T] > nivel + tol_q):
-            continue
-        if F.size and np.any(q[F] < nivel - tol_q):
-            continue
+        if exactas:
+            kz = _kappa(z, piso)
+            nivel = float(kz[N][0] * qN.min())
+            tol_k = tol_q * float(kz.max())
+            if T.size and np.any(kz[T] * q[T] > nivel + tol_k):
+                continue
+            if F.size and np.any(kz[F] * q[F] < nivel - tol_k):
+                continue
+        else:
+            nivel = float(qN.min())
+            if T.size and np.any(q[T] > nivel + tol_q):
+                continue
+            if F.size and np.any(q[F] < nivel - tol_q):
+                continue
         estado = dict(T=T, N=N, F=F, ell=float(ell), z=z, q=q.copy())
         for k, h in enumerate(hallados):
             if _mismo_estado(estado, h, tol_q):
@@ -1149,7 +1226,8 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
                     pi_gs: Optional[float] = None,
                     regla_precio: str = "uniforme",
                     despacho_vendedores: str = "piso",
-                    mu_cuantal: float = MU_CUANTAL) -> ReposoHora:
+                    mu_cuantal: float = MU_CUANTAL,
+                    condiciones_estado: str = "simplificadas") -> ReposoHora:
     """El mercado de una hora en el reposo (sec. 5.1, pasos 1 a 6 y 8).
 
     Entradas: `s` excedentes de los J vendedores (kWh); `d` deficits de los I
@@ -1207,6 +1285,18 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
         Los precios, S, el piso del juego y quien entra no se tocan. En las
         horas no fragiles no se asigna nada: todo es identico al bit a la
         forma cerrada. Con `mu_cuantal=0.0` el bloque no corre.
+    R2 (20-dic-2026), `condiciones_estado`. Con "simplificadas" (defecto)
+        todo es lo de arriba, al bit. Con "exactas", en la rama de vendedores
+        cortos con dos o mas compradores en el juego, los estados se enumeran
+        tambien con las condiciones exactas (kappa_i·q_i) y se elige con las
+        mismas reglas (paso 3 con `_elige_paso3`; si no hay estado del paso
+        3, la regla del paso 5, que tiene que caer en uno de los estados
+        exactos si los hay, o ValueError). La fragilidad de D71 se mide con el
+        reposo de las condiciones simplificadas, como en el prototipo: si la
+        hora es «cuantal» se publica la rama cuantal de siempre y R2 no actua;
+        si no, se publica el estado de R2, con su regimen (`regimen` y
+        `regimen_cerrado`) y su `n_soluciones` (los estados exactos). Un
+        comprador y compradores cortos no cambian.
     Sin vendedores o sin compradores con cantidad: "sin_mercado". Sin mercado
         (tambien «sin_ganancia»), energias y dinero en cero y precios en el
         techo de cada comprador.
@@ -1231,6 +1321,8 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
         if not np.isfinite(sg) or sg < 0.0 or sg > 1.0:
             raise ValueError(f"sigma={sigma!r} fuera de [0, 1]")
     mu_cuantal = valida_mu_cuantal(mu_cuantal)
+    # R2: las condiciones de estado, en voz alta ante un valor no valido.
+    exactas = valida_condiciones_estado(condiciones_estado) == "exactas"
 
     s = _vector("s", s)
     J = s.size
@@ -1249,7 +1341,7 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
     paso1 = _paso1(s, d, b, techo, piso_j, despacho_vendedores)
     if paso1.causa:
         return _sin_mercado(paso1, techo, int(np.count_nonzero(d > 0.0)),
-                            *opciones)
+                            *opciones, condiciones_estado=condiciones_estado)
     piso = paso1.piso
     dentro = np.asarray(paso1.dentro, dtype=int)
     pueden = np.asarray(paso1.pueden_vender, dtype=int)
@@ -1275,6 +1367,10 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
     if modo_presupuesto == "sigma":
         sigma_usada = (Ia - 1) / Ia if sigma is None else float(sigma)
 
+    # R2: si hay que resolver el estado con las condiciones exactas: solo en
+    # la rama de vendedores cortos con dos o mas compradores y con
+    # `condiciones_estado="exactas"`.
+    r2 = False
     if Ia == 1:
         # D54 y D66: un solo comprador paga el piso, como en el articulo, en
         # todos los modos; el piso ya es el del vendedor marginal (D63), de
@@ -1304,17 +1400,7 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
             if paso3:
                 elegido = _elige_paso3(paso3)
                 z, qa, ell = elegido["z"], elegido["q"], elegido["ell"]
-                T = elegido["T"]
-                reciben = bool(np.any(qa[T] > tol_q)) if T.size else False
-                sin_nada = bool(np.any(qa[T] <= tol_q)) if T.size else False
-                if not T.size:
-                    regimen = "interiores"
-                elif reciben and sin_nada:
-                    regimen = "mixto"
-                elif reciben:
-                    regimen = "topados"
-                else:
-                    regimen = "excluidos"
+                regimen = _regimen_paso3(elegido["T"], qa, tol_q)
             else:
                 # El orden de aptitud sale del llenado puro, no del q del
                 # reposo: siempre que hay reposo los dos coinciden (medido en
@@ -1326,6 +1412,10 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
                 qa = _sirve(E, da, z)
                 _regla_entre_estados(z, qa, estados, tol_q, "paso 5")
                 regimen = "suma_no_cabe"
+            # R2: con las condiciones exactas, el estado se resuelve despues
+            # de la rama cuantal, que mide la fragilidad con el reposo de las
+            # simplificadas; en una hora «cuantal» R2 no actua.
+            r2 = exactas
         else:
             qa = da.copy()
             z, _, ell = _regla_saturacion(qa, ta, piso, S, tol_q)
@@ -1378,6 +1468,24 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
                                             piso, despacho_vendedores)
                 s_desp[pueden] = s_t
             regimen = "cuantal"
+    if r2 and regimen != "cuantal":
+        # R2 fuera de la rama cuantal: el mismo camino de la rama de
+        # vendedores cortos con las condiciones exactas.
+        estados = _estados_reposo(E, da, ta, piso, S, q_fijo=None,
+                                  exactas=True)
+        paso3 = [h for h in estados if not h["F"].size]
+        if paso3:
+            elegido = _elige_paso3(paso3)
+            z, qa, ell = elegido["z"], elegido["q"], elegido["ell"]
+            regimen = _regimen_paso3(elegido["T"], qa, tol_q)
+        else:
+            llenado = _llenado_por_niveles(da, E)
+            z, _, ell = _regla_saturacion(llenado, ta, piso, S, tol_q)
+            qa = _sirve(E, da, z)
+            _regla_entre_estados(z, qa, estados, tol_q, "paso 5 (R2)")
+            regimen = "suma_no_cabe"
+        n_sol = len(estados)
+        regimen_cerrado = regimen
 
     # Paso 4: emparejamiento de rango uno sobre lo despachado.
     q = np.zeros(I)
@@ -1422,7 +1530,7 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
         sigma=sigma_usada, regla_precio=regla_precio,
         despacho_vendedores=despacho_vendedores,
         regimen_cerrado=regimen_cerrado, apartamiento=float(apartamiento),
-        mu_cuantal=mu_cuantal)
+        mu_cuantal=mu_cuantal, condiciones_estado=condiciones_estado)
     _comprueba(resultado, s, d, techo, dentro, piso_j, paso1.pueden_vender,
                clave_cuantal=clave)
     return resultado
@@ -1430,7 +1538,8 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
 
 def _sin_mercado(paso1: DespachoHora, techo: np.ndarray, n_comp: int,
                  modo: str, sigma, regla: str, despacho: str,
-                 mu_cuantal: float) -> ReposoHora:
+                 mu_cuantal: float, *,
+                 condiciones_estado: str = "simplificadas") -> ReposoHora:
     """La hora sin mercado: «sin_mercado» (sin vendedores o sin compradores con
     cantidad) o «sin_ganancia» (D61), con la causa en `paso1.causa`. La
     convencion de precios es la de un comprador fuera del juego en una hora con
@@ -1459,7 +1568,7 @@ def _sin_mercado(paso1: DespachoHora, techo: np.ndarray, n_comp: int,
         modo_presupuesto=modo, sigma=sigma_usada,
         regla_precio=regla, despacho_vendedores=despacho,
         regimen_cerrado=paso1.causa, apartamiento=0.0,
-        mu_cuantal=float(mu_cuantal))
+        mu_cuantal=float(mu_cuantal), condiciones_estado=condiciones_estado)
 
 
 def _comprueba(r: ReposoHora, s: np.ndarray, d: np.ndarray,

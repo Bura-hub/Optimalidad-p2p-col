@@ -457,3 +457,90 @@ def test_la_linea_de_ordenes_rechaza_unas_condiciones_desconocidas(tmp_path):
     assert not salida.exists()
     ayuda = TRMo._cli("--help")
     assert ayuda.returncode == 0 and "--condiciones-estado" in ayuda.stdout
+
+
+# ─── 5. las dos horas de E0 que tumbaron la medicion del servidor ──────────
+#
+# 2026-12-20, matriz_r2 en el servidor (commit 28006d0): E0 con R2 salio con
+# codigo 3 por dos horas, la 1765 (2025-06-16 13:00) y la 3087 (2025-08-10
+# 15:00), con «la regla del paso 5 (R2) da precios ... que no son ninguno de
+# los 1 reposos». En las dos no hay estado exacto del paso 3 y hay UNO solo
+# con compradores en el piso. La regla del paso 5 ordena por q (la aptitud de
+# las condiciones simplificadas) y cae en el estado de R0, que viola (iv)
+# exacta: el comprador en su techo tiene kappa·q mayor que el interior. El
+# prototipo publicaba ese estado sin comprobarlo. Con R2 se publica ahora el
+# unico estado exacto. Literales: las entradas del almacen canonico del 19-09
+# (float32), que reproducen el fallo con el codigo de 28006d0.
+
+HORAS_E0_SERVIDOR = {
+    1765: dict(
+        gn=['0x1.605ab20000000p+3', '0x1.396cd20000000p+1'],
+        dn=['0x1.1970180000000p+0', '0x1.052cc80000000p+4',
+            '0x1.2160200000000p+0'],
+        techo=['0x1.78b20a0000000p+9', '0x1.78b20a0000000p+9',
+               '0x1.9122900000000p+9'],
+        piso_j=['0x1.6508840000000p+9', '0x1.6508840000000p+9'],
+        p_r0=['0x1.78b20a0000000p+9', '0x1.6508840000000p+9',
+              '0x1.88fd0e0000000p+9'],
+        p_r2=['0x1.708c880000000p+9', '0x1.6508840000000p+9',
+              '0x1.9122900000000p+9'],
+        q=['0x1.1970180000000p+0', '0x1.675bdf8000000p+3',
+           '0x1.2160200000000p+0']),
+    3087: dict(
+        gn=['0x1.d5d70a0000000p+2'],
+        dn=['0x1.2f7f1c0000000p+0', '0x1.a3c24a0000000p+3',
+            '0x1.1f1efe0000000p+0', '0x1.3247460000000p+0'],
+        techo=['0x1.6b74ca0000000p+9'] * 3 + ['0x1.987d700000000p+9'],
+        piso_j=['0x1.582ee00000000p+9'],
+        p_r0=['0x1.6b74ca0000000p+9', '0x1.582ee00000000p+9',
+              '0x1.6b74ca0000000p+9', '0x1.8d3b468000000p+9'],
+        p_r2=['0x1.6032a08000000p+9', '0x1.582ee00000000p+9',
+              '0x1.6b74ca0000000p+9', '0x1.987d700000000p+9'],
+        q=['0x1.2f7f1c0000000p+0', '0x1.eb3b640000000p+1',
+           '0x1.1f1efe0000000p+0', '0x1.3247460000000p+0']),
+}
+
+
+def _cumple_exactas(z, q, techo, piso, tol=1e-9):
+    """(iii) y (iv) exactas sobre un estado: los interiores (ni en techo ni
+    en piso) con el mismo kappa·q; los del techo con kappa·q <= ese nivel y
+    los del piso con kappa·q >= ese nivel."""
+    from core.reposo_mercado import _kappa
+    kq = _kappa(z, piso) * q
+    T = np.isclose(z, techo, rtol=0, atol=1e-7)
+    F = np.isclose(z, piso, rtol=0, atol=1e-7) & ~T
+    N = ~T & ~F
+    assert N.any()
+    nivel = float(kq[N].min())
+    return (float(kq[N].max() - nivel) <= tol
+            and bool(np.all(kq[T] <= nivel + tol))
+            and bool(np.all(kq[F] >= nivel - tol)))
+
+
+@pytest.mark.parametrize("k", sorted(HORAS_E0_SERVIDOR))
+def test_r2_en_las_horas_del_servidor_da_el_unico_estado_exacto(k):
+    h = HORAS_E0_SERVIDOR[k]
+    s = _hx(h["gn"])
+    ent = (s, _hx(h["dn"]), np.full(s.size, float.fromhex(B_UNO)),
+           _hx(h["techo"]), _hx(h["piso_j"]))
+    antes = resuelve_reposo(*ent)
+    r2 = resuelve_reposo(*ent, condiciones_estado="exactas")
+    # R2 apagada: lo del canon (suma_no_cabe, el estado de la regla).
+    assert antes.regimen == "suma_no_cabe" and antes.n_soluciones == 1
+    assert np.array_equal(antes.pi_reposo, _hx(h["p_r0"]))
+    # R2: el unico estado exacto, con el mismo reparto.
+    assert r2.regimen == r2.regimen_cerrado == "suma_no_cabe"
+    assert r2.n_soluciones == 1
+    assert np.array_equal(r2.pi_reposo, _hx(h["p_r2"]))
+    assert np.array_equal(r2.q, _hx(h["q"])) and np.array_equal(antes.q,
+                                                                r2.q)
+    assert (r2.S, r2.E, r2.piso) == (antes.S, antes.E, antes.piso)
+    assert r2.pi_reposo.sum() == pytest.approx(r2.S, abs=1e-6)
+    techo, piso = ent[3], antes.piso
+    # El estado de R2 cumple las condiciones exactas; el de la regla del
+    # paso 5 (el del canon y del prototipo) no.
+    assert _cumple_exactas(r2.pi_reposo, r2.q, techo, piso)
+    assert not _cumple_exactas(antes.pi_reposo, antes.q, techo, piso)
+    # El comprador de techo mas alto queda en su techo.
+    i = int(np.argmax(techo))
+    assert r2.pi_reposo[i] == techo[i]

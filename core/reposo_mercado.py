@@ -1290,8 +1290,9 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
         cortos con dos o mas compradores en el juego, los estados se enumeran
         tambien con las condiciones exactas (kappa_i·q_i) y se elige con las
         mismas reglas (paso 3 con `_elige_paso3`; si no hay estado del paso
-        3, la regla del paso 5, que tiene que caer en uno de los estados
-        exactos si los hay, o ValueError). La fragilidad de D71 se mide con el
+        3, la regla del paso 5 si cae en un estado exacto o no hay ninguno;
+        si no cae y hay un solo estado exacto, ese estado; con varios y
+        ninguno de la regla, ValueError). La fragilidad de D71 se mide con el
         reposo de las condiciones simplificadas, como en el prototipo: si la
         hora es «cuantal» se publica la rama cuantal de siempre y R2 no actua;
         si no, se publica el estado de R2, con su regimen (`regimen` y
@@ -1482,7 +1483,23 @@ def resuelve_reposo(s, d, b, techo, piso_j, *, modo_presupuesto: str = "sigma",
             llenado = _llenado_por_niveles(da, E)
             z, _, ell = _regla_saturacion(llenado, ta, piso, S, tol_q)
             qa = _sirve(E, da, z)
-            _regla_entre_estados(z, qa, estados, tol_q, "paso 5 (R2)")
+            # La regla del paso 5 ordena por lo que recibe cada comprador (q),
+            # que es la aptitud de las condiciones SIMPLIFICADAS. Con las
+            # exactas el orden es el de kappa·q, y en unas pocas horas los dos
+            # no coinciden: la regla cae en un estado que viola (iv) exacta
+            # (E0 2025-06-16 13:00 y 2025-08-10 15:00, horas 1765 y 3087; el
+            # prototipo lo publicaba sin comprobarlo). Si la regla cae en un
+            # estado exacto, se publica ese, como en R0; si no y hay UN solo
+            # estado exacto, se publica ese, que es el unico reposo de la
+            # hora con estas condiciones; con varios y ninguno de la regla,
+            # no hay criterio fijado y se falla en voz alta.
+            sobre = not estados or any(
+                _mismo_estado(dict(z=z, q=qa), h, tol_q) for h in estados)
+            if not sobre and len(estados) == 1:
+                z, qa, ell = (estados[0]["z"], estados[0]["q"],
+                              estados[0]["ell"])
+            else:
+                _regla_entre_estados(z, qa, estados, tol_q, "paso 5 (R2)")
             regimen = "suma_no_cabe"
         n_sol = len(estados)
         regimen_cerrado = regimen

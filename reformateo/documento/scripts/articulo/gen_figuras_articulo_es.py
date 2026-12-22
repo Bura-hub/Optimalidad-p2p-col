@@ -1250,7 +1250,9 @@ def fig_hora() -> None:
                 == datos.precio_uniforme_COP_kWh.iloc[0]).all()),
           "hora: algún comprador no paga el precio uniforme (tope en su tarifa)")
     glosas = {"precio liquidado": "precio uniforme",
-              "precio del reposo": "precio de cada comprador en el reposo del juego",
+              "precio del reposo": "precio de la forma cerrada",
+              "piso del vendedor (permuta)": "piso del vendedor",
+              "techo del comprador (costo unitario)": "techo (CU)",
               "renta inframarginal": "renta inframarginal: piso del juego − piso de Unicesmag",
               "Cesmag": "Unicesmag", "Mariana": "Unimar"}
     hechos = set()

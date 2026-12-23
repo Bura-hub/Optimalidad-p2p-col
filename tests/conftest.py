@@ -22,3 +22,31 @@ if sys.platform == "win32":
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
+
+import pytest
+
+
+def _regimen_restituido():
+    """Devuelve el regimen tarifario global a como estaba.
+
+    `aplicar_regimen_no_regulado` y `forzar_comercializador` mutan
+    `INSTITUTION_PROFILE` en sitio. Sin esto, una prueba que los llama le
+    cambia la tarifa a las siguientes y el resultado depende del orden.
+    """
+    from data.cedenar_tariff import INSTITUTION_PROFILE
+    antes = dict(INSTITUTION_PROFILE)
+    yield
+    INSTITUTION_PROFILE.clear()
+    INSTITUTION_PROFILE.update(antes)
+
+
+# Dos alcances: el de modulo cubre lo que cambian los fixtures de modulo, que
+# se preparan antes que los de cada prueba.
+@pytest.fixture(scope="module", autouse=True)
+def _regimen_por_modulo():
+    yield from _regimen_restituido()
+
+
+@pytest.fixture(autouse=True)
+def _regimen_por_prueba():
+    yield from _regimen_restituido()
